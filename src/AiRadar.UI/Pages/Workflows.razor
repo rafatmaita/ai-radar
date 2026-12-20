@@ -1,0 +1,35 @@
+@page "/workflows"
+@inject IStringLocalizer<SharedResource> L
+@inject ContentService Content
+
+<PageTitle>@L["NavWorkflows"] · @L["AppName"]</PageTitle>
+
+<header class="page-head">
+    <h1>@L["NavWorkflows"]</h1>
+    <p>@L["WorkflowsIntro"]</p>
+</header>
+
+<LoadState Load="Content.GetWorkflowsAsync" Context="flows">
+    @foreach (var f in flows)
+    {
+        <article class="flow" id="@f.Id">
+            <h2>@f.Title.Get(lang)</h2>
+            <div class="flow-cols">
+                <div class="flow-col before">
+                    <h3>@L["Before"]</h3>
+                    <p class="prose">@f.Before.Get(lang)</p>
+                </div>
+                <div class="flow-col now">
+                    <h3>@L["Now"]</h3>
+                    <p class="prose">@f.Now.Get(lang)</p>
+                </div>
+            </div>
+            <p class="tip prose"><strong>@L["Tip"]:</strong> @f.Tip.Get(lang)</p>
+            <SourceList Items="f.Sources" />
+        </article>
+    }
+</LoadState>
+
+@code {
+    private readonly string lang = AppCultures.Current;
+}

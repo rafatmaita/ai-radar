@@ -1,0 +1,243 @@
+/* AI Radar — one stylesheet for both directions.
+   Only logical properties (inline/block) are used, so Arabic (RTL) and English (LTR)
+   mirror automatically from <html dir>. */
+
+:root {
+  --ink: #1B2A41;
+  --paper: #F4F6F8;
+  --surface: #FFFFFF;
+  --signal: #2F6FED;
+  --amber: #E0A100;
+  --muted: #5B6B80;
+  --rule: #D5DCE4;
+  --q-models: #2F6FED;
+  --q-agents: #7A4FD8;
+  --q-devtools: #0E8A6D;
+  --q-society: #C2410C;
+
+  --font: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 2.441rem;
+  --measure: 68ch;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #E6ECF5;
+    --paper: #0F1726;
+    --surface: #17223A;
+    --signal: #7FA6FF;
+    --amber: #F2C14E;
+    --muted: #9AA9BE;
+    --rule: #2A3854;
+    --q-models: #7FA6FF;
+    --q-agents: #B79BFF;
+    --q-devtools: #4FD1A8;
+    --q-society: #FB923C;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+html[lang="ar"] body { font-family: var(--font-ar); line-height: 1.75; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: var(--signal); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 2px; }
+
+h1, h2, h3 { line-height: 1.25; margin-block: 0 0.5em; }
+h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-2); font-weight: 700; }
+h3 { font-size: var(--step-1); font-weight: 500; }
+html[lang="ar"] h1 { letter-spacing: 0; }
+
+p { margin-block: 0 1em; max-inline-size: var(--measure); }
+
+/* Paragraphs follow the page direction (dir=rtl/ltr). Latin names inside Arabic are kept intact by
+   LocalizedText's left-to-right isolates. The "plaintext" bidi mode is avoided on purpose: it flips an
+   Arabic paragraph that starts with a Latin word to LTR. */
+code, .code { font-family: var(--mono); font-size: 0.9em; unicode-bidi: isolate; direction: ltr; }
+
+.skip-link {
+  font: inherit; border: 0; cursor: pointer;
+  position: absolute; inset-inline-start: 1rem; inset-block-start: -3rem;
+  background: var(--ink); color: var(--paper); padding: 0.5rem 1rem; z-index: 10;
+}
+.skip-link:focus { inset-block-start: 0.5rem; }
+
+/* ---------- Top bar ---------- */
+.topbar { background: var(--surface); border-block-end: 1px solid var(--rule); position: sticky; inset-block-start: 0; z-index: 5; }
+.topbar-inner {
+  max-inline-size: 72rem; margin-inline: auto; padding: 0.75rem 1.25rem;
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--step-1); }
+.brand-mark { inline-size: 2rem; block-size: 2rem; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.brand-mark .blip { fill: var(--amber); stroke: none; }
+
+.nav { display: flex; gap: 0.25rem; flex-wrap: wrap; margin-inline-start: auto; }
+.nav a {
+  color: var(--muted); text-decoration: none; padding: 0.4rem 0.7rem; border-radius: 6px; font-weight: 500;
+}
+.nav a:hover { color: var(--ink); background: var(--paper); }
+.nav a.active { color: var(--ink); box-shadow: inset 0 -3px 0 var(--amber); border-radius: 6px 6px 0 0; }
+
+.lang-toggle {
+  font: inherit; font-weight: 500; color: var(--ink); background: transparent;
+  border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.3rem 1rem; cursor: pointer;
+}
+.lang-toggle:hover { background: var(--ink); color: var(--surface); }
+.lang-toggle[lang="ar"] { font-family: var(--font-ar); }
+.lang-toggle[lang="en"] { font-family: var(--font); }
+
+@media (max-width: 800px) {
+  .topbar-inner { gap: 0.75rem; }
+  .nav { order: 3; inline-size: 100%; margin-inline-start: 0; overflow-x: auto; flex-wrap: nowrap; }
+  .nav a { white-space: nowrap; }
+  .lang-toggle { margin-inline-start: auto; }
+}
+
+/* ---------- Page frame ---------- */
+main { max-inline-size: 72rem; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
+main:focus { outline: none; }
+.page-head { margin-block-end: 2rem; }
+.page-head p { color: var(--muted); font-size: var(--step-1); }
+
+.state { color: var(--muted); padding-block: 2rem; }
+.state-error { color: var(--q-society); font-weight: 500; }
+
+/* ---------- Dashboard ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+.hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); text-wrap: balance; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); }
+.meta-line { color: var(--muted); font-size: var(--step--1); }
+
+/* SVG text-anchor start/end flips under dir=rtl; the radar's geometry is fixed, so draw it LTR. */
+.radar { direction: ltr; inline-size: 100%; max-inline-size: 30rem; margin-inline: auto; display: block; }
+.radar .ring { fill: none; stroke: var(--rule); stroke-width: 1; }
+.radar .axis { stroke: var(--rule); stroke-width: 1; }
+.radar .ring-label { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+.radar .q-label { font-size: 12px; font-weight: 700; font-family: var(--font); }
+html[lang="ar"] .radar .ring-label, html[lang="ar"] .radar .q-label { font-family: var(--font-ar); }
+.radar .blip { fill: var(--q); stroke: var(--surface); stroke-width: 2; transition: r 120ms ease; }
+.radar a:hover .blip, .radar a:focus-visible .blip { r: 9; }
+.radar a:focus-visible { outline: none; }
+.radar a:focus-visible .blip { stroke: var(--amber); stroke-width: 3; }
+.radar .sweep { fill: var(--amber); fill-opacity: .22; transform-origin: 200px 200px; animation: sweep 2.4s cubic-bezier(.4,0,.2,1) 1 forwards; }
+@keyframes sweep { from { transform: rotate(0deg); opacity: 1; } 90% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .radar .sweep { display: none; } }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; margin: 1rem 0 0; list-style: none; font-size: var(--step--1); color: var(--muted); justify-content: center; }
+.legend li { display: flex; align-items: center; gap: 0.4rem; }
+.dot { inline-size: 0.7rem; block-size: 0.7rem; border-radius: 50%; display: inline-block; flex: none; }
+
+.progress { block-size: 0.5rem; background: var(--rule); border-radius: 999px; overflow: hidden; }
+.progress > span { display: block; block-size: 100%; background: var(--amber); border-radius: inherit; transition: inline-size 300ms ease; }
+.progress-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-block: 1.5rem 0.4rem; font-weight: 500; }
+
+.section { margin-block-start: 3.5rem; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-block-end: 2px solid var(--ink); padding-block-end: 0.4rem; margin-block-end: 1.25rem; }
+.section-head h2 { margin: 0; }
+
+/* ---------- Trends ---------- */
+.trend-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 1.25rem 1.35rem; border-inline-start: 5px solid var(--q, var(--signal));
+  scroll-margin-block-start: 6rem;
+}
+.card:target { box-shadow: 0 0 0 3px var(--amber); }
+.card h3 { margin-block-end: 0.35rem; }
+.card .why { border-block-start: 1px dashed var(--rule); padding-block-start: 0.75rem; margin-block-start: 0.75rem; }
+.card .why strong { display: block; font-size: var(--step--1); color: var(--muted); font-weight: 500; }
+.tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--step--1); color: var(--muted); margin-block-end: 0.5rem; }
+.q-models { --q: var(--q-models); }
+.q-agents { --q: var(--q-agents); }
+.q-devtools { --q: var(--q-devtools); }
+.q-society { --q: var(--q-society); }
+.dot.q { background: var(--q); }
+
+.sources { font-size: var(--step--1); margin-block-start: 0.75rem; }
+.sources summary { cursor: pointer; color: var(--muted); }
+.sources ul { padding-inline-start: 1.1rem; margin-block: 0.4rem 0; }
+.sources li { margin-block: 0.2rem; }
+.sources time { color: var(--muted); margin-inline-start: 0.35rem; }
+
+/* ---------- Skills ---------- */
+.tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-block-end: 1.5rem; }
+.tabs button {
+  font: inherit; font-weight: 500; cursor: pointer; padding: 0.5rem 1.1rem; border-radius: 8px;
+  border: 1.5px solid var(--rule); background: var(--surface); color: var(--ink);
+}
+.tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.track-desc { color: var(--muted); }
+
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; counter-reset: level; }
+@media (max-width: 960px) { .levels { grid-template-columns: 1fr; } }
+.level h3 { display: flex; align-items: center; gap: 0.6rem; counter-increment: level; }
+.level h3::before {
+  content: counter(level); inline-size: 1.8rem; block-size: 1.8rem; border-radius: 50%;
+  display: inline-grid; place-items: center; background: var(--ink); color: var(--surface); font-size: var(--step--1); font-weight: 700;
+}
+.skill { list-style: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; margin-block-end: 0.75rem; }
+.skill.done { border-color: var(--amber); }
+.skill label { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; font-weight: 500; }
+.skill input { inline-size: 1.2rem; block-size: 1.2rem; margin-block-start: 0.25rem; accent-color: var(--amber); flex: none; }
+.skill p { margin: 0.35rem 0 0; color: var(--muted); font-size: var(--step--1); padding-inline-start: 1.9rem; }
+.skill .sources { padding-inline-start: 1.9rem; }
+.skill-list { padding: 0; margin: 0; }
+
+/* ---------- Workflows ---------- */
+.flow { border-block-end: 1px solid var(--rule); padding-block: 1.5rem; }
+.flow:first-child { padding-block-start: 0; }
+.flow h2 { font-size: var(--step-1); }
+.flow-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 720px) { .flow-cols { grid-template-columns: 1fr; } }
+.flow-col { border-radius: 8px; padding: 1rem 1.1rem; }
+.flow-col h3 { font-size: var(--step--1); font-weight: 700; margin-block-end: 0.3rem; }
+.flow-col.before { background: transparent; border: 1.5px dashed var(--rule); color: var(--muted); }
+.flow-col.now { background: var(--surface); border: 1.5px solid var(--signal); }
+.flow .tip { margin-block: 0.9rem 0; font-size: var(--step--1); }
+.flow .tip strong { color: var(--amber); }
+
+/* ---------- Stack map ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; inline-size: 100%; min-inline-size: 44rem; table-layout: fixed; }
+th:nth-child(1) { inline-size: 18%; } th:nth-child(2), th:nth-child(3) { inline-size: 27%; }
+th, td { text-align: start; padding: 0.75rem 1rem; border-block-end: 1px solid var(--rule); vertical-align: top; }
+thead th { font-size: var(--step--1); color: var(--muted); font-weight: 500; background: var(--paper); }
+tbody tr:last-child td { border-block-end: 0; }
+td.code { overflow-wrap: anywhere; }
+td.code code { font-size: 0.85em; }
+td .note { color: var(--muted); font-size: var(--step--1); }
+
+#blazor-error-ui {
+  display: none; position: fixed; inset-block-end: 0; inset-inline: 0; padding: 0.75rem 1.25rem;
+  background: #FDE68A; color: #1B2A41; z-index: 1000;
+}
+#blazor-error-ui .dismiss { cursor: pointer; position: absolute; inset-inline-end: 1rem; }
+
+.loading-progress { display: block; inline-size: 6rem; block-size: 6rem; margin: 20vh auto 1rem; }
+.loading-progress circle { fill: none; stroke: var(--rule); stroke-width: 0.5rem; transform-origin: 50% 50%; transform: rotate(-90deg); }
+.loading-progress circle:last-child { stroke: var(--amber); stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%; transition: stroke-dasharray 0.05s ease-in-out; }
+.loading-progress-text { text-align: center; font-weight: 700; color: var(--muted); }
+.loading-progress-text::after { content: var(--blazor-load-percentage-text, "…"); }

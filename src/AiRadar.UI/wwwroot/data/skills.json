@@ -1,0 +1,842 @@
+[
+  {
+    "id": "general",
+    "title": {
+      "en": "AI-era engineering",
+      "ar": "هندسة البرمجيات في عصر الذكاء الاصطناعي"
+    },
+    "description": {
+      "en": "Stack-independent skills for working with coding agents and building safe AI features: context, specs, tests, RAG, MCP, evals and security.",
+      "ar": "مهارات لا ترتبط بتقنية معيّنة، للعمل مع وكلاء البرمجة وبناء ميزات ذكاء اصطناعي آمنة: السياق والمواصفات والاختبارات و RAG و MCP والتقييمات والأمان."
+    },
+    "levels": [
+      {
+        "level": "beginner",
+        "skills": [
+          {
+            "id": "general-agent-daily-use",
+            "title": {
+              "en": "Use a coding agent daily, and read every diff",
+              "ar": "استخدم وكيل برمجة يومياً واقرأ كل تغيير"
+            },
+            "description": {
+              "en": "Make an agent in your IDE or terminal part of daily work, but ask for a plan before code and run the tests yourself. Exercise: fix one real bug this way and note every place you corrected the agent.",
+              "ar": "اجعل وكيلاً في بيئة التطوير أو الطرفية جزءاً من عملك اليومي، لكن اطلب خطة قبل الكود وشغّل الاختبارات بنفسك. تمرين: أصلح خللاً حقيقياً بهذه الطريقة وسجّل كل موضع صحّحت فيه الوكيل."
+            },
+            "resources": [
+              {
+                "title": "Anthropic Academy free courses (Analytics Vidhya)",
+                "url": "https://www.analyticsvidhya.com/blog/2026/03/free-anthropic-ai-courses-with-certificates/",
+                "date": "2026-03"
+              }
+            ]
+          },
+          {
+            "id": "general-agents-md",
+            "title": {
+              "en": "Write an AGENTS.md context file",
+              "ar": "اكتب ملف سياق AGENTS.md"
+            },
+            "description": {
+              "en": "Learn context engineering: tell the agent how to build, test and style your repo in a short AGENTS.md (or CLAUDE.md). Exercise: write one for a MERN repo with exact commands and compare the agent's first attempt before and after.",
+              "ar": "تعلّم هندسة السياق: أخبر الوكيل في ملف AGENTS.md قصير (أو CLAUDE.md) كيف يبني مستودعك ويختبره وما أسلوب الكود فيه. تمرين: اكتب ملفاً لمستودع MERN بأوامر دقيقة وقارن محاولة الوكيل الأولى قبل الملف وبعده."
+            },
+            "resources": [
+              {
+                "title": "Linux Foundation: Agentic AI Foundation formed",
+                "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+                "date": "2025-12-09"
+              }
+            ]
+          },
+          {
+            "id": "general-llm-api-basics",
+            "title": {
+              "en": "Call an LLM API with streaming and structured output",
+              "ar": "استدعِ واجهة نموذج لغوي مع البث والمخرجات المنظَّمة"
+            },
+            "description": {
+              "en": "Learn to stream tokens to a UI and to get JSON that matches a schema instead of free text. Exercise: build a tiny endpoint that returns a typed summary object for any pasted article.",
+              "ar": "تعلّم بث الرموز إلى الواجهة تدريجياً، والحصول على JSON مطابق لمخطط محدّد بدلاً من نص حر. تمرين: ابنِ نقطة وصول صغيرة تعيد كائن ملخّص بأنواع محددة لأي مقال يُلصق فيها."
+            },
+            "resources": [
+              {
+                "title": "Microsoft: AI Agents for Beginners",
+                "url": "https://github.com/microsoft/ai-agents-for-beginners",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "general-security-basics",
+            "title": {
+              "en": "Prompt injection, secrets and fake packages",
+              "ar": "حقن الأوامر والأسرار والحزم الوهمية"
+            },
+            "description": {
+              "en": "Know what prompt injection is, keep secrets out of prompts and repos, and check that every package an AI suggests really exists (slopsquatting). Exercise: read the OWASP LLM Top 10 2026 and find one risk in your own app.",
+              "ar": "افهم ما هو حقن الأوامر، وأبعد الأسرار عن الأوامر والمستودعات، وتحقّق من أن كل حزمة يقترحها الذكاء الاصطناعي موجودة فعلاً (slopsquatting). تمرين: اقرأ قائمة OWASP LLM Top 10 لعام 2026 واعثر على خطر واحد منها في تطبيقك."
+            },
+            "resources": [
+              {
+                "title": "OWASP Top 10 for LLM Applications 2026",
+                "url": "https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/README.md",
+                "date": "2026-08-04"
+              },
+              {
+                "title": "arXiv 2406.10279: package hallucinations by code LLMs",
+                "url": "https://arxiv.org/html/2406.10279v3",
+                "date": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "intermediate",
+        "skills": [
+          {
+            "id": "general-spec-driven",
+            "title": {
+              "en": "Spec-driven development",
+              "ar": "التطوير المبني على المواصفات"
+            },
+            "description": {
+              "en": "Learn the spec-first, spec-anchored and spec-as-source levels, and keep specs short enough to review. Exercise: write a one-page spec for a feature and let an agent implement it from the spec alone.",
+              "ar": "تعرّف على مستويات المواصفة أولاً والمواصفة المرجعية والمواصفة كمصدر، وأبقِ المواصفات قصيرة بما يكفي لمراجعتها. تمرين: اكتب مواصفة من صفحة واحدة لميزة ودع الوكيل ينفّذها من المواصفة وحدها."
+            },
+            "resources": [
+              {
+                "title": "martinfowler.com: Understanding spec-driven development tools",
+                "url": "https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+                "date": null
+              },
+              {
+                "title": "Thoughtworks Radar: Tools",
+                "url": "https://www.thoughtworks.com/en-us/radar/tools",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "general-tdd-with-agents",
+            "title": {
+              "en": "TDD with agents",
+              "ar": "التطوير الموجّه بالاختبارات مع الوكلاء"
+            },
+            "description": {
+              "en": "Use the test suite as the agent's feedback sensor: you write or approve tests, the agent loops until they pass. Exercise: write failing tests for an endpoint and have the agent pass them without editing the tests.",
+              "ar": "استخدم الاختبارات كحسّاس تغذية راجعة للوكيل: تكتبها أو توافق عليها، ويكرّر الوكيل المحاولة حتى تنجح. تمرين: اكتب اختبارات فاشلة لنقطة وصول ودع الوكيل يجعلها تنجح دون تعديلها."
+            },
+            "resources": [
+              {
+                "title": "Thoughtworks Technology Radar Vol. 35 highlights",
+                "url": "https://www.thoughtworks.com/en-us/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls",
+                "date": "2026-11-04"
+              }
+            ]
+          },
+          {
+            "id": "general-rag-fundamentals",
+            "title": {
+              "en": "RAG fundamentals",
+              "ar": "أساسيات RAG (التوليد المعزَّز بالاسترجاع)"
+            },
+            "description": {
+              "en": "Learn chunking, embeddings, vector and hybrid search, reranking and showing citations. Exercise: answer questions over your own notes and display which chunk each answer came from.",
+              "ar": "تعلّم تقسيم النصوص والتضمينات والبحث المتجهي والهجين وإعادة الترتيب وعرض المصادر. تمرين: أجب عن أسئلة من ملاحظاتك الخاصة واعرض المقطع الذي جاءت منه كل إجابة."
+            },
+            "resources": [
+              {
+                "title": "MongoDB: Hybrid search with $rankFusion and $scoreFusion is GA",
+                "url": "https://www.mongodb.com/products/updates/now-ga-hybrid-search-with-rankfusion-and-scorefusion/",
+                "date": "2026-06-30"
+              }
+            ]
+          },
+          {
+            "id": "general-mcp",
+            "title": {
+              "en": "Use MCP servers, then build one",
+              "ar": "استخدم خوادم MCP ثم ابنِ خادمك"
+            },
+            "description": {
+              "en": "Connect existing MCP servers to your coding agent first, then expose one of your own APIs as tools. Exercise: build a \"search my notes\" MCP tool and call it from your agent.",
+              "ar": "اربط أولاً خوادم MCP جاهزة بوكيل البرمجة، ثم قدّم إحدى واجهاتك البرمجية كأدوات. تمرين: ابنِ أداة MCP باسم \"ابحث في ملاحظاتي\" واستدعِها من وكيلك."
+            },
+            "resources": [
+              {
+                "title": "Microsoft: AI Agents for Beginners course",
+                "url": "https://devblogs.microsoft.com/agent-framework/ai-agents-for-beginners-course-10-lessons-teaching-you-how-to-start-building-ai-agents/",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "general-evals-and-cost",
+            "title": {
+              "en": "Evals, model choice and token budgets",
+              "ar": "التقييمات واختيار النموذج وميزانيات الرموز"
+            },
+            "description": {
+              "en": "Run a small eval set in CI, choose a model per task, and use prompt caching and token budgets. Exercise: compare two model tiers on 20 Arabic and English test questions for quality and cost.",
+              "ar": "شغّل مجموعة تقييم صغيرة ضمن CI، واختر النموذج حسب المهمة، واستخدم التخزين المؤقت للأوامر وميزانيات الرموز. تمرين: قارن فئتين من النماذج على 20 سؤالاً بالعربية والإنجليزية من حيث الجودة والتكلفة."
+            },
+            "resources": [
+              {
+                "title": "Stack Overflow: Tales from the 2026 developer survey results",
+                "url": "https://stackoverflow.blog/2026/10/06/tales-from-the-2026-developer-survey-results/",
+                "date": "2026-10-06"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "advanced",
+        "skills": [
+          {
+            "id": "general-harness-engineering",
+            "title": {
+              "en": "Harness engineering",
+              "ar": "هندسة بيئة الوكيل (Harness)"
+            },
+            "description": {
+              "en": "Treat the agent's prompts, tools, skills, subagents, hooks, memory and guardrails as a versioned product with an owner. Exercise: put your agent config under version control and review changes to it like code.",
+              "ar": "تعامل مع أوامر الوكيل وأدواته ومهاراته ووكلائه الفرعيين والـ hooks والذاكرة والضوابط كمنتج له إصدارات ومالك. تمرين: ضع إعدادات وكيلك تحت التحكم بالإصدارات وراجع تغييراتها كما تراجع الكود."
+            },
+            "resources": [
+              {
+                "title": "Thoughtworks Technology Radar Vol. 35 highlights",
+                "url": "https://www.thoughtworks.com/en-us/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls",
+                "date": "2026-11-04"
+              }
+            ]
+          },
+          {
+            "id": "general-parallel-agents",
+            "title": {
+              "en": "Parallel, background and cloud agents",
+              "ar": "الوكلاء المتوازيون والخلفيون والسحابيون"
+            },
+            "description": {
+              "en": "Run several agents on separate issues and steer them mid-run, without letting review fall behind. Exercise: assign one issue to two agents and pick the better PR with written reasons.",
+              "ar": "شغّل عدة وكلاء على مهام منفصلة ووجّههم أثناء العمل، دون أن تتأخر المراجعة عنهم. تمرين: أسند مهمة واحدة إلى وكيلين واختر طلب الدمج الأفضل مع كتابة الأسباب."
+            },
+            "resources": [
+              {
+                "title": "GitHub: How to orchestrate agents using mission control",
+                "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-orchestrate-agents-using-mission-control/",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "general-sandboxing-threat-modeling",
+            "title": {
+              "en": "Sandboxing and threat modeling for agents",
+              "ar": "العزل ونمذجة التهديدات للوكلاء"
+            },
+            "description": {
+              "en": "Give agents least-privilege identities and sandboxes, threat-model them against the OWASP LLM and Agentic Top 10s, and make human approval meaningful rather than a ritual. Exercise: threat-model one agent tool with write access.",
+              "ar": "امنح الوكلاء هويات بأقل الصلاحيات وبيئات معزولة، وحلّل تهديداتهم وفق قائمتَي OWASP للنماذج اللغوية وللوكلاء، واجعل موافقة الإنسان حقيقية لا طقساً شكلياً. تمرين: حلّل تهديدات أداة واحدة للوكيل تملك صلاحية الكتابة."
+            },
+            "resources": [
+              {
+                "title": "OWASP Top 10 for Agentic Applications",
+                "url": "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/",
+                "date": "2025-12-09"
+              },
+              {
+                "title": "OWASP GenAI Security Project",
+                "url": "https://genai.owasp.org/",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "general-observability-verification",
+            "title": {
+              "en": "Trace quality and cost, and measure the verification tax",
+              "ar": "تتبّع الجودة والتكلفة وقِس ضريبة التحقق"
+            },
+            "description": {
+              "en": "Trace cost, latency and quality drift, route easy tasks to small or open-weight models, and measure how much review time AI output costs your team. Exercise: add tracing to one AI feature and report cost per request for a week.",
+              "ar": "تتبّع التكلفة وزمن الاستجابة وتراجع الجودة، ووجّه المهام السهلة إلى نماذج صغيرة أو مفتوحة الأوزان، وقِس كم يكلّف التحقق من مخرجات الذكاء الاصطناعي فريقك من وقت المراجعة. تمرين: أضف التتبع إلى ميزة واحدة وسجّل تكلفة كل طلب لمدة أسبوع."
+            },
+            "resources": [
+              {
+                "title": "InfoQ: DORA ROI of AI-assisted development report",
+                "url": "https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/",
+                "date": "2026-05"
+              },
+              {
+                "title": "DORA Report 2025",
+                "url": "https://dora.dev/dora-report-2025/",
+                "date": "2025-09-23"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mern",
+    "title": {
+      "en": "AI on the MERN stack",
+      "ar": "الذكاء الاصطناعي على حزمة MERN"
+    },
+    "description": {
+      "en": "Add AI to the stack you already know: Node 26, the Vercel AI SDK, React chat UIs, MongoDB Atlas retrieval, agents and MCP.",
+      "ar": "أضف الذكاء الاصطناعي إلى الحزمة التي تتقنها: Node 26 و Vercel AI SDK وواجهات المحادثة في React والاسترجاع عبر MongoDB Atlas والوكلاء و MCP."
+    },
+    "levels": [
+      {
+        "level": "beginner",
+        "skills": [
+          {
+            "id": "mern-node26-runtime",
+            "title": {
+              "en": "Node 26 runtime refresh",
+              "ar": "تحديث معرفتك ببيئة Node 26"
+            },
+            "description": {
+              "en": "Learn Node 26 (Active LTS), erasable TypeScript with type stripping (use as const objects, not enums), fetch with Web Streams/SSE, and Express 5 async error handling. Exercise: run a .ts Express 5 server directly with Node 26.",
+              "ar": "تعلّم Node 26 (الإصدار LTS النشط)، و TypeScript القابلة للحذف عبر إزالة الأنواع (استخدم كائنات as const بدل enums)، و fetch مع Web Streams و SSE، ومعالجة الأخطاء غير المتزامنة في Express 5. تمرين: شغّل خادم Express 5 مكتوباً بـ .ts مباشرة على Node 26."
+            },
+            "resources": [
+              {
+                "title": "Node.js 26.0.0 release",
+                "url": "https://nodejs.org/en/blog/release/v26.0.0",
+                "date": "2026-05-05"
+              },
+              {
+                "title": "Express 5.1 is the latest release",
+                "url": "https://expressjs.com/2025/03/31/v5-1-latest-release",
+                "date": "2025-03-31"
+              }
+            ]
+          },
+          {
+            "id": "mern-ai-sdk-core",
+            "title": {
+              "en": "Vercel AI SDK core",
+              "ar": "أساسيات Vercel AI SDK"
+            },
+            "description": {
+              "en": "Learn generateText, streamText, structured output with Zod, switching providers, embed/embedMany, timeouts and retries. Exercise: stream a chat answer from Express and switch the provider with one line.",
+              "ar": "تعلّم generateText و streamText والمخرجات المنظَّمة عبر Zod، والتبديل بين المزوّدين، و embed/embedMany، والمهل وإعادة المحاولة. تمرين: ابثّ إجابة محادثة من Express وبدّل المزوّد بتعديل سطر واحد."
+            },
+            "resources": [
+              {
+                "title": "Vercel: AI SDK 7",
+                "url": "https://vercel.com/blog/ai-sdk-7",
+                "date": "2026-06-25"
+              }
+            ]
+          },
+          {
+            "id": "mern-react-chat-ui",
+            "title": {
+              "en": "React chat UI",
+              "ar": "واجهة محادثة في React"
+            },
+            "description": {
+              "en": "Use useChat, render typed tool-call parts as components, and try AI Elements or assistant-ui with Next.js 16 Route Handlers. Exercise: build a chat page that shows a weather card when the model calls a weather tool.",
+              "ar": "استخدم useChat، واعرض أجزاء استدعاء الأدوات المحددة الأنواع كمكوّنات، وجرّب AI Elements أو assistant-ui مع Route Handlers في Next.js 16. تمرين: ابنِ صفحة محادثة تعرض بطاقة طقس عندما يستدعي النموذج أداة الطقس."
+            },
+            "resources": [
+              {
+                "title": "Vercel: Introducing AI Elements",
+                "url": "https://vercel.com/blog/introducing-ai-elements",
+                "date": null
+              },
+              {
+                "title": "Next.js 16",
+                "url": "https://nextjs.org/blog/next-16",
+                "date": "2025-10-21"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "intermediate",
+        "skills": [
+          {
+            "id": "mern-atlas-rag",
+            "title": {
+              "en": "RAG on MongoDB Atlas",
+              "ar": "RAG على MongoDB Atlas"
+            },
+            "description": {
+              "en": "Declare an autoEmbed field with a Voyage model (M10+ clusters) or embed manually, query with $vectorSearch, then combine with text search using $rankFusion (8.0+). Exercise: build a bilingual docs Q&A that shows citations.",
+              "ar": "عرّف حقل autoEmbed مع نموذج Voyage (على عناقيد M10 فما فوق) أو أنشئ التضمينات يدوياً، واستعلم بـ $vectorSearch ثم ادمجه مع البحث النصي عبر $rankFusion (الإصدار 8.0 فما فوق). تمرين: ابنِ نظام أسئلة وأجوبة ثنائي اللغة على مستنداتك يعرض المصادر."
+            },
+            "resources": [
+              {
+                "title": "MongoDB: Automated Embedding in Atlas Vector Search is GA",
+                "url": "https://www.mongodb.com/products/updates/now-ga-automated-embedding-in-atlas-vector-search/",
+                "date": "2026-08-12"
+              },
+              {
+                "title": "MongoDB: Hybrid search with $rankFusion and $scoreFusion is GA",
+                "url": "https://www.mongodb.com/products/updates/now-ga-hybrid-search-with-rankfusion-and-scorefusion/",
+                "date": "2026-06-30"
+              }
+            ]
+          },
+          {
+            "id": "mern-ai-sdk-agents",
+            "title": {
+              "en": "Agents with the AI SDK",
+              "ar": "بناء الوكلاء باستخدام AI SDK"
+            },
+            "description": {
+              "en": "Learn tools, ToolLoopAgent, tool approval, WorkflowAgent durable runs and OpenTelemetry tracing. Exercise: a support agent that reads orders and proposes refunds, where the refund tool needs approval and survives a restart.",
+              "ar": "تعلّم الأدوات و ToolLoopAgent والموافقة على الأدوات والتشغيل الدائم عبر WorkflowAgent والتتبع عبر OpenTelemetry. تمرين: وكيل دعم يقرأ الطلبات ويقترح استرداد المبالغ، بحيث تحتاج أداة الاسترداد إلى موافقة وتبقى معلّقة حتى بعد إعادة التشغيل."
+            },
+            "resources": [
+              {
+                "title": "Vercel: AI SDK 7",
+                "url": "https://vercel.com/blog/ai-sdk-7",
+                "date": "2026-06-25"
+              },
+              {
+                "title": "Vercel: AI SDK 7.1",
+                "url": "https://vercel.com/blog/ai-sdk-7-1",
+                "date": "2026-12-03"
+              }
+            ]
+          },
+          {
+            "id": "mern-mcp-server",
+            "title": {
+              "en": "Build an MCP server in TypeScript",
+              "ar": "ابنِ خادم MCP بلغة TypeScript"
+            },
+            "description": {
+              "en": "Use the MCP TypeScript SDK v2, now split into @modelcontextprotocol/server and @modelcontextprotocol/client, to expose your MongoDB data as tools, and consume MCP tools from the AI SDK. Exercise: a \"list today's trends\" tool connected to your coding agent.",
+              "ar": "استخدم MCP TypeScript SDK v2، المقسّمة الآن إلى @modelcontextprotocol/server و@modelcontextprotocol/client، لتقديم بيانات MongoDB كأدوات، واستهلك أدوات MCP من AI SDK. تمرين: أداة \"اعرض اتجاهات اليوم\" متصلة بوكيل البرمجة لديك."
+            },
+            "resources": [
+              {
+                "title": "MCP TypeScript SDK v2",
+                "url": "https://ts.sdk.modelcontextprotocol.io/v2/",
+                "date": null
+              },
+              {
+                "title": "Vercel changelog: latest MCP spec in mcp-handler",
+                "url": "https://vercel.com/changelog/latest-mcp-spec-now-supported-in-mcp-handler",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "mern-agent-ready-workflow",
+            "title": {
+              "en": "An agent-ready MERN workflow",
+              "ar": "سير عمل MERN مهيّأ للوكلاء"
+            },
+            "description": {
+              "en": "Use the AGENTS.md that create-next-app adds, the Next.js DevTools MCP and the MongoDB Atlas MCP server inside your coding agent. Exercise: connect both MCP servers and have the agent diagnose a real Next.js error.",
+              "ar": "استخدم ملف AGENTS.md الذي يضيفه create-next-app، و Next.js DevTools MCP، وخادم MongoDB Atlas MCP داخل وكيل البرمجة. تمرين: اربط الخادمين ودع الوكيل يشخّص خطأً حقيقياً في Next.js."
+            },
+            "resources": [
+              {
+                "title": "Next.js 16.2",
+                "url": "https://nextjs.org/blog/next-16-2-ai.md",
+                "date": "2026-03-18"
+              },
+              {
+                "title": "MongoDB: Atlas Managed MCP Server is GA",
+                "url": "https://www.mongodb.com/products/updates/now-ga-mongodb-atlas-managed-mcp-server/",
+                "date": "2026-08-13"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "advanced",
+        "skills": [
+          {
+            "id": "mern-langchain-or-mastra",
+            "title": {
+              "en": "One agent framework in depth",
+              "ar": "إطار وكلاء واحد بعمق"
+            },
+            "description": {
+              "en": "Go deep on LangChain.js 1.0 (createAgent on LangGraph, Node 22+) for graph control, or on Mastra 1.0 with its local Studio. Exercise: rebuild your support agent as a graph with an explicit review step.",
+              "ar": "تعمّق في LangChain.js 1.0 (createAgent فوق LangGraph، ويتطلب Node 22 فما فوق) للتحكم عبر الرسوم البيانية، أو في Mastra 1.0 مع Studio المحلي. تمرين: أعد بناء وكيل الدعم كرسم بياني يتضمن خطوة مراجعة صريحة."
+            },
+            "resources": [
+              {
+                "title": "LangChain.js v1 release",
+                "url": "https://docs.langchain.com/oss/javascript/releases/langchain-v1",
+                "date": null
+              },
+              {
+                "title": "Mastra changelog 2026-01-20",
+                "url": "https://mastra.ai/blog/changelog-2026-01-20",
+                "date": "2026-01-20"
+              }
+            ]
+          },
+          {
+            "id": "mern-vendor-harnesses",
+            "title": {
+              "en": "Vendor agent harnesses",
+              "ar": "بيئات الوكلاء من المزوّدين"
+            },
+            "description": {
+              "en": "Try the Claude Agent SDK query(), OpenAI Agents SDK handoffs and RealtimeAgent voice, and the experimental AI SDK HarnessAgent. Exercise: script a coding agent that runs your test suite and summarizes failures.",
+              "ar": "جرّب query() في Claude Agent SDK، والتسليم بين الوكلاء والصوت عبر RealtimeAgent في OpenAI Agents SDK، و HarnessAgent التجريبي في AI SDK. تمرين: اكتب سكربتاً لوكيل برمجة يشغّل اختباراتك ويلخّص ما فشل منها."
+            },
+            "resources": [
+              {
+                "title": "Claude Agent SDK (TypeScript)",
+                "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+                "date": null
+              },
+              {
+                "title": "OpenAI Agents SDK (JS)",
+                "url": "https://openai.github.io/openai-agents-js",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "mern-generative-ui-security",
+            "title": {
+              "en": "Generative UI, safely",
+              "ar": "واجهات توليدية بأمان"
+            },
+            "description": {
+              "en": "Let the model call typed tools such as showChart and showTable, and render the matching React component; keep Next.js patched, for example against the critical RSC CVE-2025-66478. Exercise: build a generative-UI dashboard over your MongoDB data.",
+              "ar": "دع النموذج يستدعي أدوات محددة الأنواع مثل showChart و showTable، واعرض مكوّن React المقابل لكل أداة، وحافظ على تحديث Next.js أمنياً، ومن ذلك ثغرة RSC الحرجة CVE-2025-66478. تمرين: ابنِ لوحة معلومات توليدية فوق بيانات MongoDB."
+            },
+            "resources": [
+              {
+                "title": "Next.js advisory: CVE-2025-66478",
+                "url": "https://nextjs.org/blog/CVE-2025-66478",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "mern-on-device-ai",
+            "title": {
+              "en": "On-device AI in the browser (optional)",
+              "ar": "الذكاء الاصطناعي على الجهاز في المتصفح (اختياري)"
+            },
+            "description": {
+              "en": "Compute embeddings in the browser with Transformers.js v4 on WebGPU, and try Chrome's Prompt API inside an extension as progressive enhancement with a server fallback. Exercise: privacy-first semantic search with vectors synced to MongoDB.",
+              "ar": "احسب التضمينات داخل المتصفح باستخدام Transformers.js v4 على WebGPU، وجرّب Prompt API في Chrome داخل إضافة كتحسين تدريجي مع بديل من الخادم. تمرين: بحث دلالي يحفظ الخصوصية مع مزامنة المتجهات إلى MongoDB."
+            },
+            "resources": [
+              {
+                "title": "Hugging Face: Transformers.js v4",
+                "url": "https://huggingface.co/blog/transformersjs-v4",
+                "date": null
+              },
+              {
+                "title": "Chrome docs: Prompt API",
+                "url": "https://developer.chrome.com/docs/ai/prompt-api",
+                "date": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dotnet",
+    "title": {
+      "en": "ASP.NET Core, Blazor and MAUI with AI",
+      "ar": "ASP.NET Core و Blazor و MAUI مع الذكاء الاصطناعي"
+    },
+    "description": {
+      "en": "Learn .NET on .NET 10 LTS (supported to 2028-11-10) by porting patterns you know from MERN, then add Microsoft.Extensions.AI, Agent Framework and MCP. .NET 11 (GA 2026-11-10) and experimental features come last.",
+      "ar": "تعلّم .NET على الإصدار .NET 10 LTS المدعوم حتى 2028-11-10 عبر نقل أنماط تعرفها من MERN، ثم أضف Microsoft.Extensions.AI و Agent Framework و MCP. ويأتي .NET 11 (صدر في 2026-11-10) والميزات التجريبية في النهاية."
+    },
+    "levels": [
+      {
+        "level": "beginner",
+        "skills": [
+          {
+            "id": "dotnet-csharp-for-js-devs",
+            "title": {
+              "en": "C# for JavaScript developers",
+              "ar": "C# لمطوري JavaScript"
+            },
+            "description": {
+              "en": "Learn types, records, nullable reference types, LINQ, async/await, dependency injection, and C# 14's field keyword and extension members. Exercise: use file-based apps (dotnet run app.cs) as your Node-style playground for a week.",
+              "ar": "تعلّم الأنواع و records والأنواع المرجعية القابلة لـ null و LINQ و async/await وحقن التبعيات، والكلمة field و extension members في C# 14. تمرين: استخدم التطبيقات أحادية الملف (dotnet run app.cs) كساحة تجارب على طريقة Node لمدة أسبوع."
+            },
+            "resources": [
+              {
+                "title": "What's new in C# 14",
+                "url": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "dotnet-minimal-apis",
+            "title": {
+              "en": "ASP.NET Core 10 Minimal APIs",
+              "ar": "Minimal APIs في ASP.NET Core 10"
+            },
+            "description": {
+              "en": "Learn routing, middleware, AddValidation(), built-in OpenAPI 3.1, JWT/Identity/passkeys, and streaming with TypedResults.ServerSentEvents. Exercise: port one of your Express CRUD APIs to Minimal APIs.",
+              "ar": "تعلّم التوجيه والـ middleware و AddValidation() و OpenAPI 3.1 المدمج و JWT و Identity ومفاتيح المرور، والبث عبر TypedResults.ServerSentEvents. تمرين: انقل إحدى واجهات CRUD التي كتبتها بـ Express إلى Minimal APIs."
+            },
+            "resources": [
+              {
+                "title": "What's new in ASP.NET Core 10",
+                "url": "https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "dotnet-ef-core",
+            "title": {
+              "en": "EF Core 10 and the MongoDB provider",
+              "ar": "EF Core 10 ومزوّد MongoDB"
+            },
+            "description": {
+              "en": "Learn DbContext, migrations and LINQ queries on Postgres or SQL Server, then use the MongoDB EF Core provider to keep your MongoDB data. Exercise: back your ported API with the MongoDB provider.",
+              "ar": "تعلّم DbContext والترحيلات (migrations) واستعلامات LINQ على Postgres أو SQL Server، ثم استخدم مزوّد MongoDB لـ EF Core لتبقى على بيانات MongoDB. تمرين: اربط الواجهة التي نقلتها بمزوّد MongoDB."
+            },
+            "resources": [
+              {
+                "title": "MongoDB EF Core provider",
+                "url": "https://github.com/mongodb/mongo-efcore-provider",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "dotnet-blazor-basics",
+            "title": {
+              "en": "Blazor on .NET 10",
+              "ar": "Blazor على .NET 10"
+            },
+            "description": {
+              "en": "Learn Razor components, the render modes (Static SSR, Server, WebAssembly, Auto), forms, [PersistentState], JS interop, and localization with RTL. Exercise: build an Arabic/English page that switches dir=\"rtl\" with the language.",
+              "ar": "تعلّم مكوّنات Razor وأوضاع العرض (Static SSR و Server و WebAssembly و Auto) والنماذج و[PersistentState] والتكامل مع JavaScript، والترجمة مع دعم الكتابة من اليمين لليسار. تمرين: ابنِ صفحة عربية/إنجليزية تبدّل dir=\"rtl\" حسب اللغة."
+            },
+            "resources": [
+              {
+                "title": "What's new in ASP.NET Core 10",
+                "url": "https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0",
+                "date": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "intermediate",
+        "skills": [
+          {
+            "id": "dotnet-aspire",
+            "title": {
+              "en": "Aspire for local orchestration",
+              "ar": "Aspire لتشغيل الخدمات محلياً"
+            },
+            "description": {
+              "en": "Use an Aspire AppHost to run your API, Blazor app and database together, with a telemetry dashboard and an MCP server for coding agents. Exercise: replace a docker-compose setup with an AppHost.",
+              "ar": "استخدم Aspire AppHost لتشغيل الواجهة البرمجية وتطبيق Blazor وقاعدة البيانات معاً، مع لوحة مراقبة وخادم MCP لوكلاء البرمجة. تمرين: استبدل إعداد docker-compose بـ AppHost."
+            },
+            "resources": [
+              {
+                "title": "Aspire 13.1",
+                "url": "https://devblogs.microsoft.com/aspire/aspire-13-1-holiday-gift/",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "dotnet-meai-ichatclient",
+            "title": {
+              "en": "Microsoft.Extensions.AI and IChatClient",
+              "ar": "Microsoft.Extensions.AI والواجهة IChatClient"
+            },
+            "description": {
+              "en": "Register an IChatClient for OpenAI, Anthropic or Ollama, stream with GetStreamingResponseAsync to Blazor, call tools, and add caching and telemetry middleware (on .NET 10, stay on the 10.11.x line until 11.x support is confirmed). Exercise: swap providers by changing one registration.",
+              "ar": "سجّل IChatClient لـ OpenAI أو Anthropic أو Ollama، وابثّ الردود إلى Blazor عبر GetStreamingResponseAsync، واستدعِ الأدوات، وأضف middleware للتخزين المؤقت والمراقبة (على .NET 10 ابقَ على إصدارات 10.11.x حتى يتأكد دعم 11.x). تمرين: بدّل المزوّد بتغيير تسجيل واحد."
+            },
+            "resources": [
+              {
+                "title": "NuGet: Microsoft.Extensions.AI",
+                "url": "https://www.nuget.org/packages/Microsoft.Extensions.AI",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "dotnet-rag-vectordata",
+            "title": {
+              "en": "RAG with IEmbeddingGenerator and VectorData",
+              "ar": "RAG باستخدام IEmbeddingGenerator و VectorData"
+            },
+            "description": {
+              "en": "Use IEmbeddingGenerator with Microsoft.Extensions.VectorData for ingestion and search. Exercise: generate the aichatweb template, run it locally on Ollama, and take apart how it ingests documents and cites answers.",
+              "ar": "استخدم IEmbeddingGenerator مع Microsoft.Extensions.VectorData لإدخال المستندات والبحث فيها. تمرين: أنشئ مشروعاً من القالب aichatweb وشغّله محلياً على Ollama، وافهم كيف يُدخل المستندات ويستشهد بالمصادر في إجاباته."
+            },
+            "resources": [
+              {
+                "title": "Microsoft Learn: .NET AI app templates",
+                "url": "https://learn.microsoft.com/en-us/dotnet/ai/quickstarts/ai-templates",
+                "date": null
+              },
+              {
+                "title": "Microsoft.Extensions.AI and VectorData GA",
+                "url": "https://devblogs.microsoft.com/dotnet/ai-vector-data-dotnet-extensions-ga/",
+                "date": "2025-05-21"
+              }
+            ]
+          },
+          {
+            "id": "dotnet-mcp-csharp",
+            "title": {
+              "en": "MCP servers in C#",
+              "ar": "خوادم MCP بلغة C#"
+            },
+            "description": {
+              "en": "Use the official ModelContextProtocol C# SDK 2.x, whose HTTP transport is stateless by default (v1-era tutorials are out of date); on .NET 10 add the NuGet package, since the dotnet new mcpserver template ships with the .NET 11 SDK. Exercise: port your TypeScript MCP server to C#.",
+              "ar": "استخدم حزمة ModelContextProtocol C# SDK 2.x الرسمية، وطبقة نقل HTTP فيها بلا حالة افتراضياً (والدروس المكتوبة للإصدار 1 قديمة)، وعلى .NET 10 أضف حزمة NuGet مباشرة لأن قالب dotnet new mcpserver يأتي مع .NET 11 SDK. تمرين: انقل خادم MCP الذي كتبته بـ TypeScript إلى C#."
+            },
+            "resources": [
+              {
+                "title": "MCP C# SDK v2.0",
+                "url": "https://devblogs.microsoft.com/dotnet/?p=60488",
+                "date": "2026-07-28"
+              }
+            ]
+          },
+          {
+            "id": "dotnet-agent-framework",
+            "title": {
+              "en": "Microsoft Agent Framework",
+              "ar": "إطار الوكلاء Microsoft Agent Framework"
+            },
+            "description": {
+              "en": "Learn single agents, tools, memory, graph workflows and multi-agent orchestration with Microsoft.Agents.AI, the successor to Semantic Kernel and AutoGen (learn Semantic Kernel only to read or migrate old code). Exercise: a study-coach agent with a plan, quiz and review workflow.",
+              "ar": "تعلّم الوكيل المفرد والأدوات والذاكرة وسير العمل الرسومي وتنسيق عدة وكلاء باستخدام Microsoft.Agents.AI، خليفة Semantic Kernel و AutoGen (تعلّم Semantic Kernel فقط لقراءة الكود القديم أو ترحيله). تمرين: وكيل مدرّب للدراسة يمر بمراحل التخطيط ثم الاختبار ثم المراجعة."
+            },
+            "resources": [
+              {
+                "title": "Microsoft Agent Framework 1.0",
+                "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/",
+                "date": "2026-04-03"
+              },
+              {
+                "title": "Migrating from Semantic Kernel",
+                "url": "https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-semantic-kernel",
+                "date": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "advanced",
+        "skills": [
+          {
+            "id": "dotnet-agentic-ui",
+            "title": {
+              "en": "Agentic UI with AG-UI (experimental, .NET 11)",
+              "ar": "واجهات الوكلاء عبر AG-UI (تجريبي، .NET 11)"
+            },
+            "description": {
+              "en": "What's next: the experimental Blazor AI components (ChatPage, UIAgent, human-in-the-loop approvals) need the .NET 11 SDK and talk to agents you expose with MapAGUIServer; AGUIChatClient connects to them. Exercise: expose your study-coach agent over AG-UI and chat with it from Blazor.",
+              "ar": "ما هو قادم: مكوّنات Blazor AI التجريبية (ChatPage و UIAgent وموافقات الإنسان) تتطلب .NET 11 SDK، وتتواصل مع وكلاء تقدّمهم عبر MapAGUIServer، ويتصل بهم AGUIChatClient. تمرين: قدّم وكيل مدرّب الدراسة عبر AG-UI وحادثه من Blazor."
+            },
+            "resources": [
+              {
+                "title": "Blazor AI components (experimental)",
+                "url": "https://devblogs.microsoft.com/dotnet/?p=60895",
+                "date": "2026-09-28"
+              }
+            ]
+          },
+          {
+            "id": "dotnet-maui-on-device-ai",
+            "title": {
+              "en": "MAUI Blazor Hybrid and on-device AI",
+              "ar": "MAUI Blazor Hybrid والذكاء الاصطناعي على الجهاز"
+            },
+            "description": {
+              "en": "Reuse your Razor components in a MAUI Blazor Hybrid app, and try the experimental Microsoft.Maui.Essentials.AI, which implements IChatClient over Apple Intelligence and Gemini Nano, with a cloud fallback. Exercise: a pocket learning app with on-device summaries.",
+              "ar": "أعد استخدام مكوّنات Razor في تطبيق MAUI Blazor Hybrid، وجرّب الحزمة التجريبية Microsoft.Maui.Essentials.AI التي تطبّق IChatClient فوق Apple Intelligence و Gemini Nano، مع بديل سحابي. تمرين: تطبيق تعلّم للجوال يلخّص المحتوى على الجهاز."
+            },
+            "resources": [
+              {
+                "title": "What's new in .NET MAUI 10",
+                "url": "https://learn.microsoft.com/en-us/dotnet/maui/whats-new/dotnet-10",
+                "date": null
+              },
+              {
+                "title": "Microsoft Learn: AI in .NET MAUI",
+                "url": "https://learn.microsoft.com/en-us/dotnet/maui/ai/?view=net-maui-10.0",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "dotnet-11-whats-next",
+            "title": {
+              "en": ".NET 11: what's next",
+              "ar": ".NET 11: ما الجديد القادم"
+            },
+            "description": {
+              "en": "Explore C# 15 union types, async and localized validation, OpenAPI 3.2, MAUI on CoreCLR and the experimental MAUI DevFlow, while keeping production apps on .NET 10 because .NET 11 is a short-term release. Exercise: rewrite a result type in your API as a C# 15 union in a side branch.",
+              "ar": "استكشف أنواع union في C# 15، والتحقق غير المتزامن والمترجم، و OpenAPI 3.2، وتشغيل MAUI على CoreCLR، وأداة MAUI DevFlow التجريبية، مع إبقاء تطبيقات الإنتاج على .NET 10 لأن .NET 11 إصدار قصير الدعم. تمرين: أعد كتابة نوع نتيجة في واجهتك كنوع union من C# 15 في فرع جانبي."
+            },
+            "resources": [
+              {
+                "title": ".NET 11 GA announcement",
+                "url": "https://devblogs.microsoft.com/dotnet/?p=61205",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "What's new in ASP.NET Core 11",
+                "url": "https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11",
+                "date": null
+              }
+            ]
+          },
+          {
+            "id": "dotnet-ai-tooling",
+            "title": {
+              "en": "AI tooling for .NET developers",
+              "ar": "أدوات الذكاء الاصطناعي لمطوري .NET"
+            },
+            "description": {
+              "en": "Set up VS Code + C# Dev Kit (the cross-platform option), the dotnet/skills repo for your coding agent, and the Aspire MCP server; Visual Studio 18.3 also made the Copilot testing agent for .NET GA. Exercise: let an agent add xUnit tests to your API while it inspects the running app through Aspire MCP.",
+              "ar": "جهّز VS Code مع C# Dev Kit (الخيار المتاح على كل الأنظمة)، ومستودع dotnet/skills لوكيل البرمجة، وخادم Aspire MCP، كما أتاح Visual Studio 18.3 وكيل الاختبارات Copilot testing agent لـ .NET. تمرين: دع وكيلاً يضيف اختبارات xUnit لواجهتك البرمجية بينما يفحص التطبيق أثناء تشغيله عبر Aspire MCP."
+            },
+            "resources": [
+              {
+                "title": ".NET 11 GA announcement",
+                "url": "https://devblogs.microsoft.com/dotnet/?p=61205",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "Visual Studio February update",
+                "url": "https://devblogs.microsoft.com/visualstudio/visual-studio-february-update/",
+                "date": "2026-02"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

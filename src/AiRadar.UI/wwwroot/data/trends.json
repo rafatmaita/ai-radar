@@ -1,0 +1,420 @@
+[
+  {
+    "id": "agent-first-frontier-models",
+    "category": "models",
+    "horizon": "now",
+    "title": {
+      "en": "Agent-first frontier models",
+      "ar": "نماذج رائدة مصمَّمة للعمل كوكلاء"
+    },
+    "summary": {
+      "en": "Between September and December 2026 all three big US labs shipped new generations built for long autonomous runs: Claude Opus 5.5 (2026-09-22), GPT-6 Astra (from 2026-09-03) and the Gemini 4 family (Argon on 2026-10-13). Each lab ships tiers (flagship, mid, fast) and prices the frontier at roughly $3–10 input and $15–50 output per 1M tokens. Vendor benchmark versions differ, so do not compare scores across vendors.",
+      "ar": "بين سبتمبر وديسمبر 2026 أطلقت المختبرات الأمريكية الثلاثة الكبرى أجيالاً جديدة مصمَّمة للعمل المستقل لفترات طويلة: Claude Opus 5.5 في 2026-09-22، و GPT-6 Astra بدءاً من 2026-09-03، وعائلة Gemini 4 التي بدأت بـ Argon في 2026-10-13. كل مختبر يطرح فئات (رائد ومتوسط وسريع)، وتتراوح أسعار النماذج الرائدة تقريباً بين 3 و10 دولارات للإدخال و15 إلى 50 دولاراً للإخراج لكل مليون رمز. إصدارات اختبارات الأداء تختلف بين الشركات، فلا تقارن أرقامها ببعض."
+    },
+    "whyItMatters": {
+      "en": "Keep model IDs in configuration (appsettings.json or .env) and route each task to the cheapest tier that passes your tests; models are replaced every few months.",
+      "ar": "احفظ معرّفات النماذج في الإعدادات (appsettings.json أو .env)، ووجّه كل مهمة إلى أرخص فئة تجتاز اختباراتك، فالنماذج تُستبدل كل بضعة أشهر."
+    },
+    "sources": [
+      {
+        "title": "Anthropic: Claude Opus 5.5",
+        "url": "https://www.anthropic.com/claude-opus-5-5",
+        "date": "2026-09-22"
+      },
+      {
+        "title": "OpenAI: GPT-6 Astra",
+        "url": "https://openai.com/index/gpt-6-astra/",
+        "date": "2026-09-03"
+      },
+      {
+        "title": "Google: Introducing Gemini 4 Argon",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+        "date": "2026-10-13"
+      }
+    ]
+  },
+  {
+    "id": "agentic-coding-default",
+    "category": "devtools",
+    "horizon": "now",
+    "title": {
+      "en": "Agentic coding is the default",
+      "ar": "البرمجة بالوكلاء أصبحت هي القاعدة"
+    },
+    "summary": {
+      "en": "More than 40% of GitHub pull requests started from an agent's first draft by September 2026, up from 17% in March, and agents started about 110M PRs that month alone. In the Stack Overflow 2026 survey, 83% of developers use AI tools at work and 66% use coding assistants or agents. GitHub Agent HQ lets you assign one issue to several agents and compare their PRs.",
+      "ar": "بحلول سبتمبر 2026 بدأ أكثر من 40% من طلبات الدمج (PRs) على GitHub بمسودة أولى كتبها وكيل، بعد أن كانت 17% في مارس، وأطلق الوكلاء نحو 110 ملايين PR في ذلك الشهر وحده. وفي استبيان Stack Overflow لعام 2026 يستخدم 83% من المطورين أدوات الذكاء الاصطناعي في العمل، و66% يستخدمون مساعدات أو وكلاء برمجة. وتتيح Agent HQ في GitHub إسناد مهمة واحدة إلى عدة وكلاء ومقارنة طلبات الدمج التي يقدّمونها."
+    },
+    "whyItMatters": {
+      "en": "Your value shifts from typing code to writing clear specs and AGENTS.md files and reviewing agent PRs, in both your Express and ASP.NET Core projects.",
+      "ar": "تنتقل قيمتك من كتابة الكود إلى كتابة مواصفات واضحة وملفات AGENTS.md ومراجعة طلبات الدمج التي ينتجها الوكلاء، في مشاريع Express و ASP.NET Core على حد سواء."
+    },
+    "sources": [
+      {
+        "title": "GitHub Octoverse 2026",
+        "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+        "date": null
+      },
+      {
+        "title": "Stack Overflow: Tales from the 2026 developer survey results",
+        "url": "https://stackoverflow.blog/2026/10/06/tales-from-the-2026-developer-survey-results/",
+        "date": "2026-10-06"
+      },
+      {
+        "title": "GitHub: Welcome home, agents (Agent HQ)",
+        "url": "https://blog.github.com/news-insights/company-news/welcome-home-agents/",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "neutral-agent-standards",
+    "category": "agents",
+    "horizon": "now",
+    "title": {
+      "en": "MCP, AGENTS.md and A2A became neutral standards",
+      "ar": "MCP و AGENTS.md و A2A أصبحت معايير محايدة"
+    },
+    "summary": {
+      "en": "The Linux Foundation formed the Agentic AI Foundation on 2025-12-09 around MCP, AGENTS.md and goose; at launch MCP had 10,000+ published servers and 60,000+ projects used AGENTS.md. A2A reached v1.0 with 150+ supporting organizations by April 2026. A new MCP spec revision dated 2026-07-28 is implemented by both the TypeScript and C# SDKs.",
+      "ar": "أسست Linux Foundation مؤسسة Agentic AI Foundation في 2025-12-09 حول MCP و AGENTS.md و goose، وعند الإطلاق كان لدى MCP أكثر من 10,000 خادم منشور، وكان أكثر من 60,000 مشروع يستخدم AGENTS.md. ووصل بروتوكول A2A إلى الإصدار 1.0 بدعم أكثر من 150 مؤسسة بحلول أبريل 2026. كما صدرت مراجعة جديدة لمواصفة MCP بتاريخ 2026-07-28، وتطبّقها حزمتا TypeScript و C# معاً."
+    },
+    "whyItMatters": {
+      "en": "Exposing your APIs as an MCP server lets any coding agent or AI app use them, and you can write that server in Node or C#.",
+      "ar": "عندما تقدّم واجهاتك البرمجية كخادم MCP يستطيع أي وكيل برمجة أو تطبيق ذكاء اصطناعي استخدامها، ويمكنك كتابة هذا الخادم بـ Node أو C#."
+    },
+    "sources": [
+      {
+        "title": "Linux Foundation: Agentic AI Foundation formed",
+        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+        "date": "2025-12-09"
+      },
+      {
+        "title": "HPCwire / Linux Foundation: A2A protocol marks one year",
+        "url": "https://www.hpcwire.com/off-the-wire/linux-foundation-a2a-protocol-marks-one-year-with-broad-enterprise-and-cloud-adoption/",
+        "date": "2026-04-09"
+      }
+    ]
+  },
+  {
+    "id": "ai-sdks-converge",
+    "category": "devtools",
+    "horizon": "now",
+    "title": {
+      "en": "MERN and .NET AI stacks converge",
+      "ar": "تقارب أدوات الذكاء الاصطناعي في MERN و .NET"
+    },
+    "summary": {
+      "en": "Vercel AI SDK 7 (2026-06-25) added durable WorkflowAgent runs and tool approvals, and MongoDB Atlas made hybrid search (2026-06-30) and automated Voyage embeddings (2026-08-12) generally available. On .NET, Microsoft.Extensions.AI gives you IChatClient, Microsoft Agent Framework reached 1.0 on 2026-04-03, and the MCP C# SDK 2.0 shipped on 2026-07-28. Both sides now share the same ideas: the tool loop, tool approval, durable runs, MCP and OpenTelemetry tracing.",
+      "ar": "أضاف Vercel AI SDK 7 في 2026-06-25 تشغيلات WorkflowAgent الدائمة وموافقة الإنسان على الأدوات، وأتاحت MongoDB Atlas البحث الهجين (2026-06-30) والتضمينات التلقائية عبر Voyage (2026-08-12) بشكل عام. وفي .NET توفّر Microsoft.Extensions.AI الواجهة IChatClient، ووصل Microsoft Agent Framework إلى الإصدار 1.0 في 2026-04-03، وصدرت حزمة MCP C# SDK 2.0 في 2026-07-28. وأصبح الطرفان يتشاركان الأفكار نفسها: حلقة الأدوات، والموافقة عليها، والتشغيل الدائم، و MCP، والتتبع عبر OpenTelemetry."
+    },
+    "whyItMatters": {
+      "en": "Learn each AI pattern in MERN where you are fluent, then port it to ASP.NET Core and Blazor; the concepts map almost one-to-one.",
+      "ar": "تعلّم كل نمط من أنماط الذكاء الاصطناعي في MERN حيث تتقن الأدوات، ثم انقله إلى ASP.NET Core و Blazor، فالمفاهيم تتطابق تقريباً واحداً لواحد."
+    },
+    "sources": [
+      {
+        "title": "Vercel: AI SDK 7",
+        "url": "https://vercel.com/blog/ai-sdk-7",
+        "date": "2026-06-25"
+      },
+      {
+        "title": "MongoDB: Automated Embedding in Atlas Vector Search is GA",
+        "url": "https://www.mongodb.com/products/updates/now-ga-automated-embedding-in-atlas-vector-search/",
+        "date": "2026-08-12"
+      },
+      {
+        "title": "Microsoft Agent Framework 1.0",
+        "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/",
+        "date": "2026-04-03"
+      },
+      {
+        "title": "NuGet: Microsoft.Extensions.AI",
+        "url": "https://www.nuget.org/packages/Microsoft.Extensions.AI",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "ai-app-security",
+    "category": "agents",
+    "horizon": "now",
+    "title": {
+      "en": "Prompt injection and agent permissions are core security work",
+      "ar": "حقن الأوامر وصلاحيات الوكلاء أصبحت من صميم العمل الأمني"
+    },
+    "summary": {
+      "en": "The OWASP Top 10 for LLM Applications 2026 (2026-08-04) puts Prompt Injection first and Excessive Agency third, and a companion Top 10 for Agentic Applications covers goal hijack, tool misuse and rogue agents. A USENIX Security 2025 study found 205,474 unique hallucinated package names that attackers can register (slopsquatting). Labs now gate their most cyber-capable models: OpenAI rates GPT-6 Astra \"Critical\" and Gemini Titanium is limited to partners.",
+      "ar": "تضع قائمة OWASP Top 10 لتطبيقات النماذج اللغوية لعام 2026 (صدرت 2026-08-04) حقن الأوامر في المرتبة الأولى والصلاحيات المفرطة في المرتبة الثالثة، وتغطي قائمة مرافقة لتطبيقات الوكلاء اختطاف الهدف وإساءة استخدام الأدوات والوكلاء الخارجين عن السيطرة. ووجدت دراسة USENIX Security 2025 أن النماذج اخترعت 205,474 اسم حزمة غير موجود يمكن للمهاجمين تسجيلها (slopsquatting). كما باتت المختبرات تقيّد أقوى نماذجها في الأمن السيبراني: فـ OpenAI تصنّف GPT-6 Astra عند مستوى \"Critical\"، و Gemini Titanium متاح للشركاء فقط."
+    },
+    "whyItMatters": {
+      "en": "In a MERN or ASP.NET app the first risks are injection through user content and RAG documents, tools with write access, open vector stores, and rendering model output as HTML or SQL without sanitizing it.",
+      "ar": "في تطبيق MERN أو ASP.NET أول ما يصيبك هو الحقن عبر محتوى المستخدم ومستندات RAG، والأدوات التي تملك صلاحية الكتابة، ومخازن المتجهات غير المحمية، وعرض مخرجات النموذج كـ HTML أو SQL دون تنقيتها."
+    },
+    "sources": [
+      {
+        "title": "OWASP Top 10 for LLM Applications 2026",
+        "url": "https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/README.md",
+        "date": "2026-08-04"
+      },
+      {
+        "title": "OWASP Top 10 for Agentic Applications",
+        "url": "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/",
+        "date": "2025-12-09"
+      },
+      {
+        "title": "arXiv 2406.10279: package hallucinations by code LLMs",
+        "url": "https://arxiv.org/html/2406.10279v3",
+        "date": null
+      },
+      {
+        "title": "CNBC: Google Gemini Titanium for cybersecurity",
+        "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+        "date": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "entry-level-squeeze",
+    "category": "society",
+    "horizon": "now",
+    "title": {
+      "en": "Entry-level squeeze and conditional trust",
+      "ar": "تراجع وظائف المبتدئين وثقة مشروطة بالذكاء الاصطناعي"
+    },
+    "summary": {
+      "en": "Employment among software developers aged 22–25 fell nearly 20% since 2024, while older developers' headcount grew (Stanford AI Index 2026). In the Stack Overflow 2026 survey, 48% trust AI when they can easily validate its output but only 6.6% trust it for important decisions. METR measured experienced developers 19% slower with AI in 2025, and DORA calls AI an amplifier of existing strengths and weaknesses.",
+      "ar": "تراجع توظيف مطوري البرمجيات بين 22 و25 عاماً بنحو 20% منذ 2024، بينما ازداد عدد المطورين الأكبر سناً (مؤشر Stanford AI Index 2026). وفي استبيان Stack Overflow لعام 2026 يثق 48% بالذكاء الاصطناعي حين يسهل عليهم التحقق من مخرجاته، و6.6% فقط يثقون به في القرارات المهمة. وقاست METR في 2025 أن المطورين ذوي الخبرة أصبحوا أبطأ بنسبة 19% مع الذكاء الاصطناعي، بينما تصفه DORA بأنه مضخّم لنقاط القوة والضعف الموجودة أصلاً."
+    },
+    "whyItMatters": {
+      "en": "Stand out on what agents cannot do alone: reviewing, testing, typed languages like TypeScript and C#, and domain knowledge.",
+      "ar": "تميّز فيما لا يستطيع الوكلاء فعله وحدهم: المراجعة والاختبار واللغات ذات الأنواع الصارمة مثل TypeScript و C# والمعرفة بمجال العمل."
+    },
+    "sources": [
+      {
+        "title": "Stanford HAI: 12 takeaways from the 2026 AI Index",
+        "url": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report",
+        "date": "2026-04-13"
+      },
+      {
+        "title": "Stack Overflow: AI trust is conditional",
+        "url": "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/",
+        "date": null
+      },
+      {
+        "title": "METR: early-2025 AI and experienced developers study",
+        "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+        "date": "2025-07-10"
+      },
+      {
+        "title": "DORA Report 2025",
+        "url": "https://dora.dev/dora-report-2025/",
+        "date": "2025-09-23"
+      }
+    ]
+  },
+  {
+    "id": "harness-and-spec-engineering",
+    "category": "devtools",
+    "horizon": "next",
+    "title": {
+      "en": "Spec-driven development and harness engineering",
+      "ar": "التطوير المبني على المواصفات وهندسة بيئة الوكيل"
+    },
+    "summary": {
+      "en": "Thoughtworks Technology Radar Vol. 35 (2026-11-04) names harness engineering: treating an agent's prompts, tools, memory, guardrails and feedback loops as a versioned product. Spec-driven development (spec-first, spec-anchored, spec-as-source) is the main planning discipline, with tools such as Kiro, GitHub Spec Kit and OpenSpec. The Radar warns against \"human in the loop theater\" and against defaulting to a frontier model for every task.",
+      "ar": "يقدّم Thoughtworks Technology Radar في عدده 35 (2026-11-04) مفهوم هندسة بيئة الوكيل (harness engineering)، أي التعامل مع أوامر الوكيل وأدواته وذاكرته وضوابطه وحلقات التغذية الراجعة كمنتج له إصدارات ومالكون. ويُعد التطوير المبني على المواصفات بمستوياته الثلاثة (المواصفة أولاً، والمواصفة المرجعية، والمواصفة كمصدر) أهم أسلوب للتخطيط، بأدوات مثل Kiro و GitHub Spec Kit و OpenSpec. ويحذّر الـ Radar من \"مسرحية الإنسان في الحلقة\" حين تصبح الموافقة طقساً شكلياً، ومن استخدام أقوى نموذج لكل مهمة تلقائياً."
+    },
+    "whyItMatters": {
+      "en": "Over the next year, teams will expect you to own a versioned agent setup (AGENTS.md, skills, hooks, tests) for each repo, not just to prompt well.",
+      "ar": "خلال العام القادم ستتوقع الفرق منك أن تمتلك إعداداً موثّقاً بإصدارات للوكيل في كل مستودع (AGENTS.md والمهارات والـ hooks والاختبارات)، لا أن تجيد كتابة الأوامر فقط."
+    },
+    "sources": [
+      {
+        "title": "Thoughtworks Technology Radar Vol. 35 highlights",
+        "url": "https://www.thoughtworks.com/en-us/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls",
+        "date": "2026-11-04"
+      },
+      {
+        "title": "martinfowler.com: Understanding spec-driven development tools",
+        "url": "https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "long-running-agents-sandboxing",
+    "category": "agents",
+    "horizon": "next",
+    "title": {
+      "en": "Long-running agents need sandboxes",
+      "ar": "الوكلاء طويلو التشغيل يحتاجون بيئات معزولة"
+    },
+    "summary": {
+      "en": "Agent success on Terminal-Bench rose from 20% in 2025 to 77.3% (Stanford AI Index, 2026-04-13), and Anthropic reports a tester running Opus 5.5 on a task for more than 18 hours. Thoughtworks Radar 35 puts agent sandboxing and threat modeling in Adopt, and lists parallel agent sessions and unattended overnight builds as emerging practices. In McKinsey's 2026 survey, large firms scaling agents in at least one function rose from 27% to 40%.",
+      "ar": "ارتفع نجاح الوكلاء في اختبار Terminal-Bench من 20% في 2025 إلى 77.3% (مؤشر Stanford AI Index، 2026-04-13)، وتذكر Anthropic أن أحد المختبِرين شغّل Opus 5.5 على مهمة واحدة لأكثر من 18 ساعة. ويضع Thoughtworks Radar 35 عزل الوكلاء ونمذجة التهديدات في خانة \"اعتمد\"، ويذكر الجلسات المتوازية والبناء الليلي دون إشراف كممارسات ناشئة. وفي استطلاع McKinsey لعام 2026 ارتفعت نسبة الشركات الكبرى التي توسّع استخدام الوكلاء في وظيفة واحدة على الأقل من 27% إلى 40%."
+    },
+    "whyItMatters": {
+      "en": "Before you hand an agent tools or your MongoDB data, design its sandbox, permission scopes and approval steps.",
+      "ar": "قبل أن تمنح الوكيل أدوات أو صلاحية على بيانات MongoDB، صمّم بيئته المعزولة ونطاق صلاحياته وخطوات الموافقة."
+    },
+    "sources": [
+      {
+        "title": "Stanford HAI: 12 takeaways from the 2026 AI Index",
+        "url": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report",
+        "date": "2026-04-13"
+      },
+      {
+        "title": "Thoughtworks Technology Radar Vol. 35 highlights",
+        "url": "https://www.thoughtworks.com/en-us/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls",
+        "date": "2026-11-04"
+      },
+      {
+        "title": "McKinsey: The state of AI",
+        "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+        "date": "2026-08"
+      }
+    ]
+  },
+  {
+    "id": "open-weights-and-cost",
+    "category": "models",
+    "horizon": "next",
+    "title": {
+      "en": "Open weights near the frontier, and cost engineering",
+      "ar": "نماذج مفتوحة الأوزان تقترب من القمة، وهندسة التكلفة"
+    },
+    "summary": {
+      "en": "DeepSeek V4 (2026-04-24) ships open weights with a 1M-token context; V4-Flash output costs about $0.28 per 1M tokens against $15–50 for US flagships. The top US model led the best Chinese model by only 2.7 points in March 2026. AI data-centre capacity reached 29.6 GW, so compute is power-bound and cheaper tokens drive more usage.",
+      "ar": "أطلقت DeepSeek نموذج V4 في 2026-04-24 بأوزان مفتوحة وسياق يصل إلى مليون رمز، وتكلفة إخراج V4-Flash نحو 0.28 دولار لكل مليون رمز مقابل 15 إلى 50 دولاراً للنماذج الأمريكية الرائدة. وفي مارس 2026 لم يتقدّم أفضل نموذج أمريكي على أفضل نموذج صيني إلا بـ 2.7 نقطة. ووصلت سعة مراكز بيانات الذكاء الاصطناعي إلى 29.6 جيجاواط، فالحوسبة باتت محكومة بالطاقة، والرموز الأرخص تزيد الاستهلاك."
+    },
+    "whyItMatters": {
+      "en": "Prompt caching, model routing and token budgets become product features; evaluate self-hosted or low-cost models for private or offline features.",
+      "ar": "التخزين المؤقت للأوامر وتوجيه الطلبات بين النماذج وميزانيات الرموز أصبحت جزءاً من المنتج، فقيّم النماذج المستضافة ذاتياً أو منخفضة التكلفة للميزات الخاصة أو التي تعمل دون اتصال."
+    },
+    "sources": [
+      {
+        "title": "MIT Technology Review: Why DeepSeek's V4 matters",
+        "url": "https://www.technologyreview.com/2026/04/24/1136422/why-deepseeks-v4-matters/",
+        "date": "2026-04-24"
+      },
+      {
+        "title": "Stanford HAI: 12 takeaways from the 2026 AI Index",
+        "url": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report",
+        "date": "2026-04-13"
+      }
+    ]
+  },
+  {
+    "id": "ai-regulation-diverges",
+    "category": "society",
+    "horizon": "next",
+    "title": {
+      "en": "AI regulation splits by region",
+      "ar": "تنظيم الذكاء الاصطناعي يتباين بين المناطق"
+    },
+    "summary": {
+      "en": "According to a European Parliament briefing, the EU Digital Omnibus moves the AI Act's high-risk duties to 2 December 2027 for stand-alone systems and 2 August 2028 for embedded ones. Most transparency duties stay on the August 2026 track, with a grace period to 2 December 2026 for generative-AI systems already on the market. In the US, a 2025-12-11 executive order created a DOJ task force to challenge state AI laws, though it does not itself invalidate any.",
+      "ar": "بحسب إحاطة من البرلمان الأوروبي، تؤجّل حزمة Digital Omnibus التزامات الأنظمة عالية المخاطر في قانون الذكاء الاصطناعي الأوروبي إلى 2 ديسمبر 2027 للأنظمة المستقلة و2 أغسطس 2028 للأنظمة المدمجة في منتجات. وتبقى معظم التزامات الشفافية على جدول أغسطس 2026، مع مهلة حتى 2 ديسمبر 2026 لأنظمة الذكاء الاصطناعي التوليدي الموجودة في السوق. وفي الولايات المتحدة أنشأ أمر تنفيذي صادر في 2025-12-11 فريق عمل في وزارة العدل للطعن في قوانين الولايات، دون أن يُلغي أي قانون بنفسه."
+    },
+    "whyItMatters": {
+      "en": "If your app serves EU users, build AI-interaction disclosure, labels for AI-generated content and audit logs now.",
+      "ar": "إذا كان تطبيقك يخدم مستخدمين في الاتحاد الأوروبي، فابنِ الآن إفصاحاً عن التعامل مع الذكاء الاصطناعي ووسوماً للمحتوى المولَّد وسجلات تدقيق."
+    },
+    "sources": [
+      {
+        "title": "European Parliament briefing: Digital Omnibus on AI",
+        "url": "https://www.europarl.europa.eu/RegData/etudes/BRIE/2026/782651/EPRS_BRI%282026%29782651_EN.pdf",
+        "date": null
+      },
+      {
+        "title": "vLex: Yes, August 2 still applies",
+        "url": "https://vlex.com/vid/yes-august-2-still-1131227875",
+        "date": null
+      },
+      {
+        "title": "DLA Piper: Executive order aims to preempt state AI regulation",
+        "url": "https://www.dlapiper.com/en-us/insights/publications/2025/12/new-executive-order-aims-to-preempt-state-ai-regulation",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "arab-region-ai-buildout",
+    "category": "society",
+    "horizon": "watch",
+    "title": {
+      "en": "The Arab region builds its own AI capacity",
+      "ar": "المنطقة العربية تبني قدراتها الخاصة في الذكاء الاصطناعي"
+    },
+    "summary": {
+      "en": "The UAE has 54% generative-AI adoption, second only to Singapore, and Stargate UAE (G42) plans a 1 GW cluster inside a 5 GW campus with a first phase in 2026. Saudi Arabia's HUMAIN targets 1.9 GW by 2030, and Jordan's Ministry of Digital Economy signed an MoU with HUMAIN at LEAP 2026 covering Arabic models including ALLaM. Egypt is on the second edition of its national AI strategy (2025–2030) and launched the \"Karnak\" national LLM.",
+      "ar": "تبلغ نسبة تبنّي الذكاء الاصطناعي التوليدي في الإمارات 54%، في المرتبة الثانية بعد سنغافورة، ويخطط مشروع Stargate UAE (التابع لـ G42) لمجمّع بقدرة 1 جيجاواط ضمن حرم بقدرة 5 جيجاواط تبدأ مرحلته الأولى في 2026. وتستهدف HUMAIN السعودية 1.9 جيجاواط بحلول 2030، ووقّعت وزارة الاقتصاد الرقمي الأردنية مذكرة تفاهم مع HUMAIN خلال LEAP 2026 تشمل نماذج عربية منها ALLaM. أما مصر فتعمل بالإصدار الثاني من استراتيجيتها الوطنية للذكاء الاصطناعي (2025–2030) وأطلقت النموذج اللغوي الوطني \"كرنك\"."
+    },
+    "whyItMatters": {
+      "en": "Bilingual Arabic/English AI apps, Arabic-native models such as ALLaM and Falcon-H1 Arabic, and Gulf sovereign clouds are a real niche for you; run your own Arabic evals before choosing a model.",
+      "ar": "تطبيقات الذكاء الاصطناعي ثنائية اللغة، والنماذج العربية الأصيلة مثل ALLaM و Falcon-H1 Arabic، والسحابات السيادية في الخليج تمثّل فرصة حقيقية لك، فأجرِ تقييماتك العربية الخاصة قبل اختيار أي نموذج."
+    },
+    "sources": [
+      {
+        "title": "Stanford HAI: 12 takeaways from the 2026 AI Index",
+        "url": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report",
+        "date": "2026-04-13"
+      },
+      {
+        "title": "Khaleej Times: The UAE AI power race",
+        "url": "https://www.khaleejtimes.com/uae/how-uae-ai-power-race-computing-infrastructure-talent",
+        "date": null
+      },
+      {
+        "title": "MoDEE Jordan: Jordan and HUMAIN sign MoU",
+        "url": "https://www.modee.gov.jo/En/NewsDetails/Jordan_and_HUMAIN_Sign_MoU_to_Strengthen_AI_Ecosystem",
+        "date": null
+      },
+      {
+        "title": "Enterprise AM: Sovereignty and Arabic-language LLMs",
+        "url": "https://enterpriseam.com/menaplus/2026/11/30/why-sovereignty-may-become-the-big-pitch-for-arabic-language-llms/",
+        "date": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": "on-device-ai",
+    "category": "models",
+    "horizon": "watch",
+    "title": {
+      "en": "On-device AI behind a common interface",
+      "ar": "الذكاء الاصطناعي على الجهاز خلف واجهة موحّدة"
+    },
+    "summary": {
+      "en": "The experimental Microsoft.Maui.Essentials.AI implements IChatClient over Apple Intelligence and over Gemini Nano via Android AICore, and Foundry Local reached GA on Windows on 2026-04-09. In the browser, Transformers.js v4 rewrote its WebGPU backend and added tool calling and structured output. Chrome's Prompt API is stable only for extensions; on the open web it is not cross-browser.",
+      "ar": "تطبّق الحزمة التجريبية Microsoft.Maui.Essentials.AI الواجهة IChatClient فوق Apple Intelligence وفوق Gemini Nano عبر Android AICore، ووصل Foundry Local إلى الإتاحة العامة على Windows في 2026-04-09. وفي المتصفح أعادت Transformers.js v4 كتابة محرّك WebGPU وأضافت استدعاء الأدوات والمخرجات المنظَّمة. أما Prompt API في Chrome فمستقرة للإضافات فقط، وليست مدعومة في كل المتصفحات على الويب المفتوح."
+    },
+    "whyItMatters": {
+      "en": "Because your MAUI or Blazor code depends only on IChatClient, you can use an on-device model where it exists and fall back to Ollama or the cloud without touching view models.",
+      "ar": "لأن كود MAUI أو Blazor يعتمد على IChatClient فقط، يمكنك استخدام نموذج على الجهاز حيث يتوفر، والرجوع إلى Ollama أو السحابة دون تعديل الـ view models."
+    },
+    "sources": [
+      {
+        "title": "Microsoft Learn: AI in .NET MAUI",
+        "url": "https://learn.microsoft.com/en-us/dotnet/maui/ai/?view=net-maui-10.0",
+        "date": null
+      },
+      {
+        "title": "Microsoft Foundry: Foundry Local GA",
+        "url": "https://devblogs.microsoft.com/foundry/foundry-local-ga/",
+        "date": "2026-04-09"
+      },
+      {
+        "title": "Hugging Face: Transformers.js v4",
+        "url": "https://huggingface.co/blog/transformersjs-v4",
+        "date": null
+      },
+      {
+        "title": "Chrome docs: Prompt API",
+        "url": "https://developer.chrome.com/docs/ai/prompt-api",
+        "date": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+@inject IStringLocalizer<SharedResource> L
+
+@if (Items.Count > 0)
+{
+    <details class="sources">
+        <summary>@(Label ?? L["Sources"]) (@Items.Count)</summary>
+        <ul>
+            @foreach (var s in Items)
+            {
+                <li>
+                    <a href="@s.Url" target="_blank" rel="noopener noreferrer"><bdi>@s.Title</bdi></a>
+                    @if (!string.IsNullOrWhiteSpace(s.Date))
+                    {
+                        <time datetime="@s.Date">@AppCultures.FormatDate(s.Date)</time>
+                    }
+                </li>
+            }
+        </ul>
+    </details>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Source> Items { get; set; } = [];
+    [Parameter] public string? Label { get; set; }
+}

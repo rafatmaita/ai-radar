@@ -1,0 +1,79 @@
+@page "/skills"
+@inject IStringLocalizer<SharedResource> L
+@inject ContentService Content
+@inject ProgressService Progress
+
+<PageTitle>@L["NavSkills"] · @L["AppName"]</PageTitle>
+
+<header class="page-head">
+    <h1>@L["NavSkills"]</h1>
+    <p>@L["SkillsIntro"]</p>
+</header>
+
+<LoadState Load="LoadAsync" Context="tracks">
+    @{ var track = tracks.FirstOrDefault(t => t.Id == selected) ?? tracks[0]; }
+
+    <div class="tabs" role="group" aria-label="@L["Tracks"]">
+        @foreach (var t in tracks)
+        {
+            <button type="button" aria-pressed="@((t.Id == track.Id).ToString().ToLowerInvariant())"
+                    @onclick="() => selected = t.Id">@t.Title.Get(lang)</button>
+        }
+    </div>
+
+    <div aria-live="polite">
+        <p class="track-desc prose">@track.Description.Get(lang)</p>
+
+        @{ var ids = track.Levels.SelectMany(l => l.Skills).Select(s => s.Id).ToList(); }
+        <div class="progress-row">
+            <span>@L["Progress"] · @string.Format(L["SkillsCount"], ids.Count(Progress.IsDone), ids.Count)</span>
+            <span class="pct">@Progress.PercentComplete(ids)%</span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="@Progress.PercentComplete(ids)" aria-label="@L["Progress"]">
+            <span style="inline-size: @(Progress.PercentComplete(ids))%"></span>
+        </div>
+
+        <div class="levels section">
+            @foreach (var level in track.Levels)
+            {
+                <section class="level">
+                    <h3>@L[LevelKey(level.Level)]</h3>
+                    <ul class="skill-list">
+                        @foreach (var s in level.Skills)
+                        {
+                            var done = Progress.IsDone(s.Id);
+                            <li class="skill @(done ? "done" : "")">
+                                <label for="skill-@s.Id">
+                                    <input type="checkbox" id="skill-@s.Id" checked="@done"
+                                           @onchange="() => Progress.ToggleAsync(s.Id)" />
+                                    <span>@s.Title.Get(lang)</span>
+                                </label>
+                                <p class="prose">@s.Description.Get(lang)</p>
+                                <SourceList Items="s.Resources" Label="@L["Resources"]" />
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+        </div>
+    </div>
+</LoadState>
+
+@code {
+    private readonly string lang = AppCultures.Current;
+    private string? selected;
+
+    private async Task<IReadOnlyList<SkillTrack>> LoadAsync()
+    {
+        await Progress.InitializeAsync();
+        return await Content.GetSkillTracksAsync();
+    }
+
+    private static string LevelKey(string level) => level switch
+    {
+        "beginner" => "Beginner",
+        "intermediate" => "Intermediate",
+        _ => "Advanced"
+    };
+}

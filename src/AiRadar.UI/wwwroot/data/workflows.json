@@ -1,0 +1,281 @@
+[
+  {
+    "id": "plan-then-execute",
+    "title": {
+      "en": "Plan first, then let the agent execute",
+      "ar": "خطّط أولاً ثم دع الوكيل ينفّذ"
+    },
+    "before": {
+      "en": "You read the ticket, opened the files and typed the change yourself, line by line, with autocomplete at best.",
+      "ar": "كنت تقرأ المهمة وتفتح الملفات وتكتب التعديل بنفسك سطراً سطراً، وفي أحسن الأحوال يساعدك الإكمال التلقائي."
+    },
+    "now": {
+      "en": "Terminal and IDE agents plan, edit many files, run the tests and open a PR. You ask for a plan first, correct it, and only then let the agent write code.",
+      "ar": "وكلاء الطرفية وبيئة التطوير يضعون خطة ويعدّلون ملفات كثيرة ويشغّلون الاختبارات ويفتحون طلب دمج. أنت تطلب الخطة أولاً وتصحّحها، ثم تسمح للوكيل بكتابة الكود."
+    },
+    "tip": {
+      "en": "On your next Express or Minimal API bug, ask the agent for a numbered plan only, edit the plan, then approve execution and read every diff.",
+      "ar": "في أول خلل قادم في Express أو Minimal API، اطلب من الوكيل خطة مرقّمة فقط، وعدّلها، ثم وافق على التنفيذ واقرأ كل تغيير في الكود."
+    },
+    "sources": [
+      {
+        "title": "Stack Overflow: Tales from the 2026 developer survey results",
+        "url": "https://stackoverflow.blog/2026/10/06/tales-from-the-2026-developer-survey-results/",
+        "date": "2026-10-06"
+      }
+    ]
+  },
+  {
+    "id": "spec-driven-development",
+    "title": {
+      "en": "Spec-driven development",
+      "ar": "التطوير المبني على المواصفات"
+    },
+    "before": {
+      "en": "Requirements lived in a ticket or in your head, and the code itself was the only precise description of the feature.",
+      "ar": "كانت المتطلبات في تذكرة أو في ذهنك، وكان الكود نفسه هو الوصف الدقيق الوحيد للميزة."
+    },
+    "now": {
+      "en": "You write a short spec first and the agent builds from it. Böckeler describes three levels (spec-first, spec-anchored, spec-as-source) and warns that elaborate workflows produce specs that are hard to review.",
+      "ar": "تكتب مواصفة قصيرة أولاً ويبني الوكيل انطلاقاً منها. تصف Birgitta Böckeler ثلاثة مستويات (المواصفة أولاً، والمواصفة المرجعية، والمواصفة كمصدر)، وتحذّر من أن الأساليب المعقّدة تنتج مواصفات يصعب مراجعتها."
+    },
+    "tip": {
+      "en": "Write a one-page spec (goal, inputs, outputs, acceptance tests) for a small feature and hand only that to your agent; try the lightweight OpenSpec format.",
+      "ar": "اكتب مواصفة من صفحة واحدة (الهدف والمدخلات والمخرجات واختبارات القبول) لميزة صغيرة، وسلّمها وحدها للوكيل، وجرّب صيغة OpenSpec الخفيفة."
+    },
+    "sources": [
+      {
+        "title": "martinfowler.com: Understanding spec-driven development tools",
+        "url": "https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+        "date": null
+      },
+      {
+        "title": "Thoughtworks Radar: Tools",
+        "url": "https://www.thoughtworks.com/en-us/radar/tools",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "context-files",
+    "title": {
+      "en": "AGENTS.md and context files",
+      "ar": "ملف AGENTS.md وملفات السياق"
+    },
+    "before": {
+      "en": "Project conventions lived in a README nobody read, and every new teammate or tool had to rediscover them.",
+      "ar": "كانت أعراف المشروع في ملف README لا يقرؤه أحد، وكان على كل زميل جديد أو أداة جديدة اكتشافها من البداية."
+    },
+    "now": {
+      "en": "An AGENTS.md file tells any coding agent how to build, test and style the repo. 60,000+ projects used it by late 2025, create-next-app adds one since Next.js 16.2, and repos with an agent config file averaged 8x as many commits.",
+      "ar": "ملف AGENTS.md يخبر أي وكيل برمجة كيف يبني المستودع ويختبره وما أسلوب كتابة الكود فيه. استخدمه أكثر من 60,000 مشروع بحلول أواخر 2025، ويضيفه create-next-app تلقائياً منذ Next.js 16.2، وسجّلت المستودعات التي فيها ملف إعداد للوكيل 8 أضعاف عدد الـ commits في المتوسط."
+    },
+    "tip": {
+      "en": "Add an AGENTS.md to one MERN repo and one .NET repo with the exact build, test and lint commands, then see whether the agent's first attempt improves.",
+      "ar": "أضف ملف AGENTS.md إلى مستودع MERN وآخر .NET يتضمن أوامر البناء والاختبار والفحص بدقة، ثم لاحظ هل تتحسّن المحاولة الأولى للوكيل."
+    },
+    "sources": [
+      {
+        "title": "Linux Foundation: Agentic AI Foundation formed",
+        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+        "date": "2025-12-09"
+      },
+      {
+        "title": "Next.js 16.2",
+        "url": "https://nextjs.org/blog/next-16-2-ai.md",
+        "date": "2026-03-18"
+      },
+      {
+        "title": "GitHub Octoverse 2026",
+        "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "parallel-background-agents",
+    "title": {
+      "en": "Parallel and background agents",
+      "ar": "وكلاء متوازيون يعملون في الخلفية"
+    },
+    "before": {
+      "en": "One developer worked one issue at a time, and waiting for builds or tests was dead time.",
+      "ar": "كان المطور يعمل على مهمة واحدة في كل مرة، وكان انتظار البناء أو الاختبارات وقتاً ضائعاً."
+    },
+    "now": {
+      "en": "Cloud agents take an issue and return a PR while you work on something else. GitHub Agent HQ and mission control let you assign one issue to Copilot, Claude and Codex agents, steer them mid-run and compare their PRs.",
+      "ar": "الوكلاء السحابيون يأخذون مهمة ويعيدون طلب دمج بينما تعمل أنت على شيء آخر. وتتيح Agent HQ و mission control في GitHub إسناد مهمة واحدة إلى وكلاء Copilot و Claude و Codex، وتوجيههم أثناء العمل، ومقارنة طلبات الدمج التي يقدّمونها."
+    },
+    "tip": {
+      "en": "Assign one small, well-tested issue to two agents in parallel and compare the PRs; check that your review time keeps up before adding more.",
+      "ar": "أسند مهمة صغيرة مغطاة بالاختبارات إلى وكيلين بالتوازي وقارن طلبَي الدمج، وتأكّد أن وقت مراجعتك يواكب العمل قبل أن تضيف المزيد."
+    },
+    "sources": [
+      {
+        "title": "GitHub: How to orchestrate agents using mission control",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-orchestrate-agents-using-mission-control/",
+        "date": null
+      },
+      {
+        "title": "GitHub: Welcome home, agents (Agent HQ)",
+        "url": "https://blog.github.com/news-insights/company-news/welcome-home-agents/",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "review-and-verification",
+    "title": {
+      "en": "Review AI code and pay the verification tax",
+      "ar": "راجع كود الذكاء الاصطناعي وادفع ضريبة التحقق"
+    },
+    "before": {
+      "en": "Code review checked a colleague's code, written by someone who understood every line.",
+      "ar": "كانت مراجعة الكود تعني فحص كود زميل كتبه شخص يفهم كل سطر فيه."
+    },
+    "now": {
+      "en": "DORA names a \"verification tax\": the effort of auditing AI code that looks very similar to correct code. Developers rank \"almost-right\" code as their top friction, and METR found experienced developers 19% slower with AI while believing they were faster.",
+      "ar": "تسمّي DORA ذلك \"ضريبة التحقق\": الجهد المبذول لتدقيق كود الذكاء الاصطناعي الذي يبدو شديد الشبه بالكود الصحيح. ويصنّف المطورون الكود \"شبه الصحيح\" كأكبر مصدر للإزعاج، ووجدت METR أن المطورين ذوي الخبرة كانوا أبطأ بنسبة 19% مع الذكاء الاصطناعي بينما ظنّوا أنهم أسرع."
+    },
+    "tip": {
+      "en": "For one week, log how long you spend reviewing each agent PR versus writing it yourself, and keep PRs small enough to read in one sitting.",
+      "ar": "سجّل لمدة أسبوع كم تستغرق في مراجعة كل طلب دمج من الوكيل مقارنة بكتابته بنفسك، وأبقِ طلبات الدمج صغيرة بما يكفي لقراءتها في جلسة واحدة."
+    },
+    "sources": [
+      {
+        "title": "InfoQ: DORA ROI of AI-assisted development report",
+        "url": "https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/",
+        "date": "2026-05"
+      },
+      {
+        "title": "METR: early-2025 AI and experienced developers study",
+        "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+        "date": "2025-07-10"
+      }
+    ]
+  },
+  {
+    "id": "test-first-with-agents",
+    "title": {
+      "en": "Test-first with agents",
+      "ar": "الاختبارات أولاً مع الوكلاء"
+    },
+    "before": {
+      "en": "Tests were often written after the code, if at all, mainly to protect against regressions.",
+      "ar": "كانت الاختبارات تُكتب غالباً بعد الكود، إن كُتبت أصلاً، وهدفها الأساسي منع الانتكاسات."
+    },
+    "now": {
+      "en": "The test suite is the agent's feedback sensor. You write or approve the tests first, then let the agent loop until they pass, so \"done\" means something you can check.",
+      "ar": "مجموعة الاختبارات هي حسّاس التغذية الراجعة للوكيل. تكتب الاختبارات أو توافق عليها أولاً، ثم تترك الوكيل يكرّر المحاولة حتى تنجح، فيصبح معنى \"انتهى\" شيئاً يمكنك التحقق منه."
+    },
+    "tip": {
+      "en": "Write three failing xUnit or Jest tests for a new endpoint yourself, then ask the agent to make them pass without changing the tests.",
+      "ar": "اكتب بنفسك ثلاثة اختبارات فاشلة بـ xUnit أو Jest لنقطة وصول جديدة، ثم اطلب من الوكيل أن يجعلها تنجح دون تعديل الاختبارات."
+    },
+    "sources": [
+      {
+        "title": "Thoughtworks Technology Radar Vol. 35 highlights",
+        "url": "https://www.thoughtworks.com/en-us/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls",
+        "date": "2026-11-04"
+      }
+    ]
+  },
+  {
+    "id": "agent-sandboxing",
+    "title": {
+      "en": "Sandbox agents and check their packages",
+      "ar": "اعزل الوكلاء وتحقّق من الحزم التي يقترحونها"
+    },
+    "before": {
+      "en": "Only humans ran commands on your machine, and a typo in a package name was a rare accident.",
+      "ar": "كان البشر وحدهم يشغّلون الأوامر على جهازك، وكان الخطأ في اسم حزمة حادثة نادرة."
+    },
+    "now": {
+      "en": "Agents run shell commands and install packages. Thoughtworks puts agent sandboxing in Adopt, and models hallucinate package names often enough that attackers register them (slopsquatting): 58% of hallucinated names repeated within 10 runs.",
+      "ar": "الوكلاء يشغّلون أوامر الطرفية ويثبّتون الحزم. ويضع Thoughtworks عزل الوكلاء في خانة \"اعتمد\"، والنماذج تخترع أسماء حزم بشكل متكرر لدرجة أن المهاجمين يسجّلونها (slopsquatting)، إذ تكرّر 58% من الأسماء المخترعة خلال 10 محاولات."
+    },
+    "tip": {
+      "en": "Run your coding agent in a container or dev container without production secrets, and check every new npm or NuGet package exists and is the one you expect before installing.",
+      "ar": "شغّل وكيل البرمجة داخل حاوية أو dev container دون أسرار بيئة الإنتاج، وتحقّق من أن كل حزمة npm أو NuGet جديدة موجودة فعلاً وأنها الحزمة المقصودة قبل تثبيتها."
+    },
+    "sources": [
+      {
+        "title": "Thoughtworks Technology Radar Vol. 35 highlights",
+        "url": "https://www.thoughtworks.com/en-us/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls",
+        "date": "2026-11-04"
+      },
+      {
+        "title": "arXiv 2406.10279: package hallucinations by code LLMs",
+        "url": "https://arxiv.org/html/2406.10279v3",
+        "date": null
+      },
+      {
+        "title": "Socket: Slopsquatting targets across frontier LLMs",
+        "url": "https://socket.dev/blog/slopsquatting-targets-across-frontier-llms",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "mcp-tool-integration",
+    "title": {
+      "en": "Connect tools through MCP",
+      "ar": "اربط الأدوات عبر MCP"
+    },
+    "before": {
+      "en": "Each AI integration needed custom glue code for every tool and every model vendor.",
+      "ar": "كان كل تكامل مع الذكاء الاصطناعي يحتاج كوداً خاصاً لكل أداة ولكل مزوّد نماذج."
+    },
+    "now": {
+      "en": "You expose tools once as an MCP server and any agent can use them. The MongoDB Atlas Managed MCP Server (GA 2026-08-13) lets coding agents query your data under Atlas access controls, and Aspire 13.1 exposes an MCP server for your running .NET app.",
+      "ar": "تقدّم أدواتك مرة واحدة كخادم MCP فيستطيع أي وكيل استخدامها. ويتيح خادم MongoDB Atlas Managed MCP Server (متاح منذ 2026-08-13) لوكلاء البرمجة الاستعلام عن بياناتك ضمن صلاحيات Atlas، ويوفّر Aspire 13.1 خادم MCP لتطبيق .NET أثناء تشغيله."
+    },
+    "tip": {
+      "en": "Connect the MongoDB MCP server with a read-only user to your coding agent and ask it to explain your schema before writing a query.",
+      "ar": "اربط خادم MongoDB MCP بوكيل البرمجة باستخدام مستخدم للقراءة فقط، واطلب منه شرح بنية بياناتك قبل كتابة أي استعلام."
+    },
+    "sources": [
+      {
+        "title": "MongoDB: Atlas Managed MCP Server is GA",
+        "url": "https://www.mongodb.com/products/updates/now-ga-mongodb-atlas-managed-mcp-server/",
+        "date": "2026-08-13"
+      },
+      {
+        "title": "Aspire 13.1",
+        "url": "https://devblogs.microsoft.com/aspire/aspire-13-1-holiday-gift/",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "evals-and-cost",
+    "title": {
+      "en": "Evals and cost budgets instead of eyeballing",
+      "ar": "تقييمات وميزانيات تكلفة بدلاً من الحكم بالنظر"
+    },
+    "before": {
+      "en": "You tried a few prompts by hand, decided the answers looked fine, and used the biggest model for everything.",
+      "ar": "كنت تجرّب بعض الأوامر يدوياً، وتحكم بأن الإجابات تبدو جيدة، وتستخدم أكبر نموذج لكل شيء."
+    },
+    "now": {
+      "en": "Small eval sets run in CI catch quality drift, and each task is routed to the cheapest model that passes. Thoughtworks warns against defaulting to a frontier model for every task, and 38% of developers have changed prompts because of cost.",
+      "ar": "مجموعات تقييم صغيرة تعمل ضمن CI تكشف تراجع الجودة، وتُوجَّه كل مهمة إلى أرخص نموذج يجتاز التقييم. ويحذّر Thoughtworks من استخدام أقوى نموذج لكل مهمة تلقائياً، وقد غيّر 38% من المطورين أوامرهم بسبب التكلفة."
+    },
+    "tip": {
+      "en": "Write 20 question/expected-answer pairs (Arabic and English) for one AI feature and run them on two model tiers to compare quality and cost.",
+      "ar": "اكتب 20 زوجاً من الأسئلة والإجابات المتوقعة (بالعربية والإنجليزية) لميزة ذكاء اصطناعي واحدة، وشغّلها على فئتين من النماذج لمقارنة الجودة والتكلفة."
+    },
+    "sources": [
+      {
+        "title": "Thoughtworks Technology Radar Vol. 35 highlights",
+        "url": "https://www.thoughtworks.com/en-us/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls",
+        "date": "2026-11-04"
+      },
+      {
+        "title": "Stack Overflow: Tales from the 2026 developer survey results",
+        "url": "https://stackoverflow.blog/2026/10/06/tales-from-the-2026-developer-survey-results/",
+        "date": "2026-10-06"
+      }
+    ]
+  }
+]

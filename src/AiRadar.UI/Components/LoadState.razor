@@ -1,0 +1,49 @@
+@typeparam T where T : class
+@inject IStringLocalizer<SharedResource> L
+
+@if (failed)
+{
+    <p class="state state-error" role="alert">@L["LoadError"]</p>
+}
+else if (value is null)
+{
+    <p class="state" aria-live="polite">@L["Loading"]</p>
+}
+else
+{
+    @ChildContent(value)
+}
+
+@code {
+    /// <summary>Loads the data; network or JSON failures show a localized error instead of a blank page.</summary>
+    [Parameter, EditorRequired] public Func<Task<T>> Load { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment<T> ChildContent { get; set; } = default!;
+    /// <summary>Runs once, after the loaded content is first in the DOM (e.g. to scroll to a #hash).</summary>
+    [Parameter] public Func<Task>? AfterContentRendered { get; set; }
+
+    private T? value;
+    private bool failed;
+    private bool notified;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            value = await Load();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException
+                                       or InvalidOperationException or NotSupportedException)
+        {
+            failed = true;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (value is not null && !notified && AfterContentRendered is not null)
+        {
+            notified = true;
+            await AfterContentRendered();
+        }
+    }
+}

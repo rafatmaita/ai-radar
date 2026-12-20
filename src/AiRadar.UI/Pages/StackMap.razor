@@ -1,0 +1,40 @@
+@page "/stack-map"
+@inject IStringLocalizer<SharedResource> L
+@inject ContentService Content
+
+<PageTitle>@L["NavStackMap"] · @L["AppName"]</PageTitle>
+
+<header class="page-head">
+    <h1>@L["NavStackMap"]</h1>
+    <p>@L["StackMapIntro"]</p>
+</header>
+
+<LoadState Load="Content.GetStackMapAsync" Context="rows">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">@L["Concept"]</th>
+                    <th scope="col">MERN</th>
+                    <th scope="col">.NET</th>
+                    <th scope="col">@L["Note"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in rows)
+                {
+                    <tr>
+                        <td><strong>@r.Concept.Get(lang)</strong></td>
+                        <td class="code"><code>@r.Mern</code></td>
+                        <td class="code"><code>@r.DotNet</code></td>
+                        <td><span class="note">@r.Note.Get(lang)</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</LoadState>
+
+@code {
+    private readonly string lang = AppCultures.Current;
+}

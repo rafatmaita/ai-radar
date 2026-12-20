@@ -1,0 +1,70 @@
+@page "/"
+@inject IStringLocalizer<SharedResource> L
+@inject ContentService Content
+@inject ProgressService Progress
+
+<PageTitle>@L["AppName"]</PageTitle>
+
+<LoadState Load="LoadAsync" Context="data">
+    <section class="hero">
+        <div>
+            <p class="meta-line">@L["LastUpdated"]: <time datetime="@data.Meta.LastUpdated">@AppCultures.FormatDate(data.Meta.LastUpdated)</time></p>
+            <h1>@data.Meta.Headline.Get(lang)</h1>
+            <p class="lede">@L["Tagline"]</p>
+
+            <div class="progress-row">
+                <span>@L["OverallProgress"]</span>
+                <span class="pct">@Percent(data)%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Percent(data)"
+                 aria-label="@L["OverallProgress"]"><span style="inline-size: @(Percent(data))%"></span></div>
+            <p class="meta-line">@string.Format(L["SkillsCount"], DoneCount(data), AllIds(data).Count) · <a href="skills">@L["OpenSkills"]</a></p>
+        </div>
+        <div>
+            <Radar Trends="data.Trends" />
+            <ul class="legend">
+                @foreach (var cat in RadarLayout.Categories)
+                {
+                    <li class="q-@cat"><span class="dot q"></span>@L[Radar.CategoryKey(cat)]</li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="top-trends">
+        <div class="section-head">
+            <h2 id="top-trends">@L["TopTrends"]</h2>
+            <a href="trends">@L["SeeAll"]</a>
+        </div>
+        <ul class="trend-list">
+            @foreach (var t in data.Trends.Where(t => t.Horizon == "now").Take(3))
+            {
+                <li>
+                    <article class="card q-@t.Category">
+                        <span class="tag"><span class="dot q"></span>@L[Radar.CategoryKey(t.Category)]</span>
+                        <h3><a href="@($"trends#{t.Id}")">@t.Title.Get(lang)</a></h3>
+                        <p>@t.Summary.Get(lang)</p>
+                    </article>
+                </li>
+            }
+        </ul>
+    </section>
+</LoadState>
+
+@code {
+    private sealed record HomeData(ContentMeta Meta, IReadOnlyList<Trend> Trends, IReadOnlyList<SkillTrack> Tracks);
+
+    private readonly string lang = AppCultures.Current;
+
+    private async Task<HomeData> LoadAsync()
+    {
+        await Progress.InitializeAsync();
+        return new HomeData(await Content.GetMetaAsync(), await Content.GetTrendsAsync(), await Content.GetSkillTracksAsync());
+    }
+
+    private static List<string> AllIds(HomeData d) =>
+        d.Tracks.SelectMany(t => t.Levels).SelectMany(l => l.Skills).Select(s => s.Id).ToList();
+
+    private int DoneCount(HomeData d) => AllIds(d).Count(Progress.IsDone);
+    private int Percent(HomeData d) => Progress.PercentComplete(AllIds(d));
+}

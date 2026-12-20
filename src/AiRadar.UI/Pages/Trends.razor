@@ -1,0 +1,47 @@
+@page "/trends"
+@inject IStringLocalizer<SharedResource> L
+@inject ContentService Content
+@inject IJSRuntime JS
+
+<PageTitle>@L["NavTrends"] · @L["AppName"]</PageTitle>
+
+<header class="page-head">
+    <h1>@L["NavTrends"]</h1>
+    <p>@L["TrendsIntro"]</p>
+</header>
+
+<LoadState Load="Content.GetTrendsAsync" Context="trends" AfterContentRendered="ScrollToHashAsync">
+    @foreach (var horizon in RadarLayout.Horizons)
+    {
+        var group = trends.Where(t => (RadarLayout.Horizons.Contains(t.Horizon) ? t.Horizon : "watch") == horizon).ToList();
+        if (group.Count == 0) continue;
+
+        <section class="section" aria-labelledby="h-@horizon">
+            <div class="section-head"><h2 id="h-@horizon">@L[Radar.HorizonKey(horizon)]</h2></div>
+            <ul class="trend-list">
+                @foreach (var t in group)
+                {
+                    <li>
+                        <article class="card q-@t.Category" id="@t.Id">
+                            <span class="tag"><span class="dot q"></span>@L[Radar.CategoryKey(t.Category)]</span>
+                            <h3>@t.Title.Get(lang)</h3>
+                            <p class="prose">@t.Summary.Get(lang)</p>
+                            <div class="why">
+                                <strong>@L["WhyItMatters"]</strong>
+                                <p class="prose">@t.WhyItMatters.Get(lang)</p>
+                            </div>
+                            <SourceList Items="t.Sources" />
+                        </article>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</LoadState>
+
+@code {
+    private readonly string lang = AppCultures.Current;
+
+    // Radar blips link to trends#<id>; scroll there once the cards exist.
+    private async Task ScrollToHashAsync() => await JS.InvokeVoidAsync("airadar.scrollToHash");
+}

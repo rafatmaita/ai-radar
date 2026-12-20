@@ -1,0 +1,22 @@
+@using AiRadar.UI.Services
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+@* Shows the *other* language in its own name, so it is readable whichever language you are in. *@
+<button type="button" class="lang-toggle" lang="@target" @onclick="SwitchAsync">
+    @(target == "ar" ? "العربية" : "English")
+</button>
+
+@code {
+    private string target = "en";
+
+    protected override void OnInitialized() =>
+        target = AppCultures.Current == "ar" ? "en" : "ar";
+
+    private async Task SwitchAsync()
+    {
+        await JS.InvokeVoidAsync("blazorCulture.set", target);
+        // WebAssembly loads culture data and satellite assemblies at startup, so a full reload is required.
+        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+    }
+}

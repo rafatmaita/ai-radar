@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AiRadar.UI/AiRadar.UI.csproj" />
+    <Project Path="src/AiRadar.Web/AiRadar.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AiRadar.Tests/AiRadar.Tests.csproj" />
+  </Folder>
+</Solution>

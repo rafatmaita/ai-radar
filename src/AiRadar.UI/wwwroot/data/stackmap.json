@@ -1,0 +1,236 @@
+[
+  {
+    "id": "runtime",
+    "concept": {
+      "en": "Runtime",
+      "ar": "بيئة التشغيل"
+    },
+    "mern": "Node.js (node script.js)",
+    "dotNet": ".NET runtime (CoreCLR), dotnet run app.cs",
+    "note": {
+      "en": "Build on .NET 10 LTS (supported to 2028-11-10); .NET 11 is a short-term release.",
+      "ar": "ابنِ على .NET 10 LTS المدعوم حتى 2028-11-10، أما .NET 11 فإصدار قصير الدعم."
+    }
+  },
+  {
+    "id": "packages-templates",
+    "concept": {
+      "en": "Packages and project templates",
+      "ar": "الحزم وقوالب المشاريع"
+    },
+    "mern": "npm, package.json, npx create-*",
+    "dotNet": "NuGet, .csproj, dotnet new <template>",
+    "note": {
+      "en": "Useful templates: aichatweb, blazor, maui, and mcpserver (in the .NET 11 SDK).",
+      "ar": "قوالب مفيدة: aichatweb و blazor و maui، و mcpserver المتوفر في .NET 11 SDK."
+    }
+  },
+  {
+    "id": "http-routes",
+    "concept": {
+      "en": "HTTP routes",
+      "ar": "مسارات HTTP"
+    },
+    "mern": "Express router (app.get / app.post)",
+    "dotNet": "Minimal APIs (app.MapGet / app.MapPost)",
+    "note": {
+      "en": "The middleware pipeline works much like Express, so start your port here.",
+      "ar": "سلسلة الـ middleware تعمل بطريقة قريبة جداً من Express، فابدأ النقل من هنا."
+    }
+  },
+  {
+    "id": "sse-streaming",
+    "concept": {
+      "en": "Streaming LLM tokens",
+      "ar": "بث رموز النموذج اللغوي"
+    },
+    "mern": "Express res.write (SSE)",
+    "dotNet": "TypedResults.ServerSentEvents + SseItem<T>",
+    "note": {
+      "en": "Built into ASP.NET Core 10; this is how you stream a chat answer to the browser.",
+      "ar": "مدمج في ASP.NET Core 10، وبه تبث إجابة المحادثة إلى المتصفح تدريجياً."
+    }
+  },
+  {
+    "id": "validation",
+    "concept": {
+      "en": "Request validation",
+      "ar": "التحقق من الطلبات"
+    },
+    "mern": "Zod / Joi",
+    "dotNet": "DataAnnotations + AddValidation()",
+    "note": {
+      "en": ".NET 11 adds async validation and localized messages, handy for an Arabic/English UI.",
+      "ar": "يضيف .NET 11 التحقق غير المتزامن ورسائل خطأ مترجمة، وهذا مفيد لواجهة عربية/إنجليزية."
+    }
+  },
+  {
+    "id": "data-access",
+    "concept": {
+      "en": "Data models and database access",
+      "ar": "نماذج البيانات والوصول إلى قاعدة البيانات"
+    },
+    "mern": "Mongoose models",
+    "dotNet": "EF Core DbContext / MongoDB EF Core provider",
+    "note": {
+      "en": "The MongoDB EF Core provider supports EF Core 10, so your MongoDB knowledge carries over.",
+      "ar": "مزوّد MongoDB لـ EF Core يدعم EF Core 10، فتنتقل معك خبرتك في MongoDB كما هي."
+    }
+  },
+  {
+    "id": "vector-search",
+    "concept": {
+      "en": "Vector search",
+      "ar": "البحث المتجهي"
+    },
+    "mern": "Atlas $vectorSearch / $rankFusion",
+    "dotNet": "VectorSearch() (Mongo EF provider) or Microsoft.Extensions.VectorData",
+    "note": {
+      "en": "Vector search through the Mongo EF provider on EF Core 10 is contested; test it before you rely on it.",
+      "ar": "دعم البحث المتجهي عبر مزوّد Mongo لـ EF Core 10 غير محسوم بعد، فاختبره قبل أن تعتمد عليه."
+    }
+  },
+  {
+    "id": "spa-rendering",
+    "concept": {
+      "en": "Single-page app and server rendering",
+      "ar": "تطبيق الصفحة الواحدة والعرض من الخادم"
+    },
+    "mern": "React SPA / Next.js SSR",
+    "dotNet": "Blazor render modes: Static SSR, Server, WebAssembly, Auto",
+    "note": {
+      "en": "Render modes have no exact React equivalent; pick one per component or page.",
+      "ar": "أوضاع العرض ليس لها مقابل مطابق في React، واختر منها ما يناسب كل مكوّن أو صفحة."
+    }
+  },
+  {
+    "id": "components-state",
+    "concept": {
+      "en": "Components, props and re-rendering",
+      "ar": "المكوّنات والخصائص وإعادة العرض"
+    },
+    "mern": "JSX component, props, useState",
+    "dotNet": "Razor component, [Parameter], StateHasChanged()",
+    "note": {
+      "en": "Fields hold state; Blazor re-renders after events, or when you call StateHasChanged().",
+      "ar": "الحقول تحفظ الحالة، ويعيد Blazor العرض بعد الأحداث أو عند استدعاء StateHasChanged()."
+    }
+  },
+  {
+    "id": "auth",
+    "concept": {
+      "en": "Authentication",
+      "ar": "المصادقة وتسجيل الدخول"
+    },
+    "mern": "Passport / JWT",
+    "dotNet": "ASP.NET Core Identity, JwtBearer, passkeys",
+    "note": {
+      "en": "Passkeys are built into Identity from .NET 10.",
+      "ar": "مفاتيح المرور passkeys مدمجة في Identity ابتداءً من .NET 10."
+    }
+  },
+  {
+    "id": "i18n",
+    "concept": {
+      "en": "Localization (Arabic/English)",
+      "ar": "تعدد اللغات (عربي/إنجليزي)"
+    },
+    "mern": "i18next / react-intl",
+    "dotNet": "IStringLocalizer + .resx, RequestLocalization",
+    "note": {
+      "en": "Set dir=\"rtl\" on the page for Arabic, exactly as you would in React.",
+      "ar": "اضبط dir=\"rtl\" على الصفحة للعربية، تماماً كما تفعل في React."
+    }
+  },
+  {
+    "id": "chat-client",
+    "concept": {
+      "en": "Calling an LLM",
+      "ar": "استدعاء النموذج اللغوي"
+    },
+    "mern": "Vercel AI SDK provider + streamText",
+    "dotNet": "IChatClient + GetStreamingResponseAsync",
+    "note": {
+      "en": "Swap OpenAI, Anthropic or Ollama by changing one IChatClient registration.",
+      "ar": "تبدّل بين OpenAI و Anthropic و Ollama بتغيير تسجيل واحد لـ IChatClient."
+    }
+  },
+  {
+    "id": "embeddings",
+    "concept": {
+      "en": "Embeddings",
+      "ar": "التضمينات (Embeddings)"
+    },
+    "mern": "AI SDK embed / embedMany",
+    "dotNet": "IEmbeddingGenerator",
+    "note": {
+      "en": "IEmbeddingGenerator lives in Microsoft.Extensions.AI, next to IChatClient.",
+      "ar": "توجد IEmbeddingGenerator في Microsoft.Extensions.AI بجانب IChatClient."
+    }
+  },
+  {
+    "id": "agents",
+    "concept": {
+      "en": "Agent framework",
+      "ar": "إطار عمل الوكلاء"
+    },
+    "mern": "AI SDK ToolLoopAgent / LangGraph / OpenAI Agents SDK",
+    "dotNet": "Microsoft Agent Framework (Microsoft.Agents.AI)",
+    "note": {
+      "en": "Agent Framework succeeds Semantic Kernel and AutoGen; learn it, not Semantic Kernel.",
+      "ar": "Agent Framework هو خليفة Semantic Kernel و AutoGen، فتعلّمه بدلاً من Semantic Kernel."
+    }
+  },
+  {
+    "id": "mcp",
+    "concept": {
+      "en": "MCP servers and clients",
+      "ar": "خوادم وعملاء MCP"
+    },
+    "mern": "@modelcontextprotocol/server and /client (TS SDK v2)",
+    "dotNet": "ModelContextProtocol C# SDK 2.x",
+    "note": {
+      "en": "Both implement the 2026-07-28 spec; the C# HTTP transport is stateless by default.",
+      "ar": "كلاهما يطبّق مواصفة 2026-07-28، وطبقة نقل HTTP في C# بلا حالة افتراضياً."
+    }
+  },
+  {
+    "id": "chat-ui",
+    "concept": {
+      "en": "Chat UI components",
+      "ar": "مكوّنات واجهة المحادثة"
+    },
+    "mern": "useChat, AI Elements, assistant-ui (AG-UI)",
+    "dotNet": "Blazor AI components (ChatPage, UIAgent), AGUIChatClient; Radzen / Telerik chat",
+    "note": {
+      "en": "Microsoft's Blazor AI components are experimental and need the .NET 11 SDK.",
+      "ar": "مكوّنات Blazor AI من Microsoft تجريبية وتتطلب .NET 11 SDK."
+    }
+  },
+  {
+    "id": "mobile",
+    "concept": {
+      "en": "Mobile apps",
+      "ar": "تطبيقات الجوال"
+    },
+    "mern": "React Native / Expo",
+    "dotNet": ".NET MAUI, MAUI Blazor Hybrid",
+    "note": {
+      "en": "Blazor Hybrid reuses your Razor components inside a native app.",
+      "ar": "يعيد Blazor Hybrid استخدام مكوّنات Razor نفسها داخل تطبيق أصلي."
+    }
+  },
+  {
+    "id": "orchestration",
+    "concept": {
+      "en": "Local orchestration",
+      "ar": "تشغيل الخدمات محلياً معاً"
+    },
+    "mern": "docker-compose / Turborepo",
+    "dotNet": "Aspire AppHost",
+    "note": {
+      "en": "Adds a telemetry dashboard, service discovery and an MCP server for coding agents.",
+      "ar": "يضيف لوحة مراقبة واكتشاف الخدمات وخادم MCP يستفيد منه وكلاء البرمجة."
+    }
+  }
+]

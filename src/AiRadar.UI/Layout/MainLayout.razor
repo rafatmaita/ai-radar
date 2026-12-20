@@ -1,0 +1,31 @@
+@inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResource> L
+
+@* A button, not href="#main": with <base href="/"> that link would resolve to "/#main" (Home). *@
+<button type="button" class="skip-link" @onclick="SkipToMainAsync">@L["Skip"]</button>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="14" />
+                <circle cx="16" cy="16" r="8" />
+                <path d="M16 16 L28.1 9" />
+                <circle class="blip" cx="22" cy="11" r="2.2" />
+            </svg>
+            <span>@L["AppName"]</span>
+        </a>
+        <NavMenu />
+        <LanguageToggle />
+    </div>
+</header>
+
+<main id="main" tabindex="-1" @ref="mainElement">
+    @Body
+</main>
+
+@code {
+    private ElementReference mainElement;
+
+    private async Task SkipToMainAsync() => await mainElement.FocusAsync();
+}

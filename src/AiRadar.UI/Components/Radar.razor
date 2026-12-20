@@ -1,0 +1,52 @@
+@inject IStringLocalizer<SharedResource> L
+
+<svg class="radar" viewBox="0 0 400 400" role="group" aria-label="@L["RadarLabel"]">
+    <path class="sweep" d="M200 200 L380 200 A180 180 0 0 0 355.9 110 Z" />
+    @foreach (var (ring, i) in RadarLayout.Horizons.Select((h, i) => (h, i)))
+    {
+        var r = (i + 1) * RadarLayout.RingWidth;
+        <g>
+            <circle class="ring" cx="200" cy="200" r="@Num(r)" />
+            <text class="ring-label" x="204" y="@Num(200 - r + 14)">@L[HorizonKey(ring)]</text>
+        </g>
+    }
+    <line class="axis" x1="20" y1="200" x2="380" y2="200" />
+    <line class="axis" x1="200" y1="20" x2="200" y2="380" />
+
+    <text class="q-label q-models" x="392" y="22" text-anchor="end" fill="var(--q-models)">@L["CatModels"]</text>
+    <text class="q-label q-agents" x="8" y="22" fill="var(--q-agents)">@L["CatAgents"]</text>
+    <text class="q-label q-devtools" x="8" y="392" fill="var(--q-devtools)">@L["CatDevtools"]</text>
+    <text class="q-label q-society" x="392" y="392" text-anchor="end" fill="var(--q-society)">@L["CatSociety"]</text>
+
+    @foreach (var b in RadarLayout.Place(Trends))
+    {
+        <a href="@($"trends#{b.Trend.Id}")" class="q-@b.Category">
+            <title>@b.Trend.Title.Get(lang)</title>
+            <circle class="blip" cx="@Num(b.X)" cy="@Num(b.Y)" r="7" />
+        </a>
+    }
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Trend> Trends { get; set; } = [];
+
+    private readonly string lang = AppCultures.Current;
+
+    // SVG attributes need "214.85", never the current culture's "214٫85".
+    private static string Num(double value) => value.ToString(CultureInfo.InvariantCulture);
+
+    public static string HorizonKey(string horizon) => horizon switch
+    {
+        "now" => "HorizonNow",
+        "next" => "HorizonNext",
+        _ => "HorizonWatch"
+    };
+
+    public static string CategoryKey(string category) => category switch
+    {
+        "models" => "CatModels",
+        "agents" => "CatAgents",
+        "devtools" => "CatDevtools",
+        _ => "CatSociety"
+    };
+}

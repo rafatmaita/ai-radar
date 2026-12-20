@@ -1,0 +1,8 @@
+@* All pages, layout and components live in the AiRadar.UI Razor Class Library
+   so a future MAUI Blazor Hybrid app can host the exact same UI. *@
+<Router AppAssembly="@typeof(AiRadar.UI.Layout.MainLayout).Assembly" NotFoundPage="typeof(AiRadar.UI.Pages.NotFound)">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(AiRadar.UI.Layout.MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+</Router>
