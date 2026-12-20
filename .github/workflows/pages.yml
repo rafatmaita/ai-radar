@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test AiRadar.slnx
+
+      - name: Publish
+        run: dotnet publish src/AiRadar.Web -c Release -o publish
+
+      # A project site lives at https://<user>.github.io/<repo>/, so the app's base
+      # path must be /<repo>/ (local dev keeps "/"). 404.html is the deep-link fallback
+      # and needs the same base.
+      - name: Set base path
+        run: |
+          base="/${{ github.event.repository.name }}/"
+          for f in publish/wwwroot/index.html publish/wwwroot/404.html; do
+            sed -i "s|<base href=\"/\" />|<base href=\"$base\" />|" "$f"
+            grep -q "<base href=\"$base\" />" "$f" || { echo "base href not set in $f"; exit 1; }
+          done
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: publish/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

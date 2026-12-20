@@ -9,6 +9,8 @@ AI-era skills for three tracks: general AI engineering, **MERN + AI** and **.NET
 - **New ways of building**: before AI vs now, with one thing to try for each.
 - **MERN → .NET map**: what you know in MERN and its .NET counterpart.
 
+**Live site:** https://rafatmaita.github.io/ai-radar/ (redeployed on every push to `main`).
+
 Research behind the content: `reports/AI trends and developer skills 2026.md` (as of 2026-12-20).
 
 ## Run
@@ -45,6 +47,10 @@ the current URL) need the host to fall back to `index.html`; the publish output 
 
 If it's served from a sub-path (e.g. `https://you.github.io/ai-radar/`), change `<base href="/">` in
 `src/AiRadar.Web/wwwroot/index.html` to that sub-path.
+
+**This repo deploys itself**: `.github/workflows/pages.yml` runs the tests, publishes, sets the base path
+to `/<repo name>/` in `index.html` and `404.html`, and deploys to GitHub Pages on every push to `main`
+(Settings → Pages → Source: GitHub Actions). Local `dotnet run` keeps `<base href="/">`.
 
 ## Project layout
 
